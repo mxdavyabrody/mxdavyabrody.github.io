@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Bee | Not 2 Bee</title>
+<meta name="description" content="2 Bee | Not 2 Bee: an interactive fertility awareness demo in black, white and yellow with a bee logo. Pick fertility or contraception, log mucus with picture buttons and waking temperature each day, and a calendar fills in with bees or red and green days and what to do next.">
+<style>
+@font-face{font-family:Poppins;font-weight:400 500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600 700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121211);--ink:light-dark(#111,#f6f4ee);--mut:light-dark(#57544c,#bdb9ae);--line:light-dark(#d6d2c7,#44413a);--card:light-dark(#fff6d6,#232017);--red:light-dark(#a61b14,#ff8b83);--redbg:light-dark(#fbdfdc,#4a1c19);--grn:light-dark(#176038,#7edba6);--grnbg:light-dark(#d9f0e2,#173a26);--yel:#ffc400;--k:#111;--rs:#b3261e;--gs:light-dark(#d9f0e2,#2c6b48);--gst:light-dark(#176038,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;line-height:1.15}h1:focus,h2:focus{outline:0}
+.in{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:48px;padding:10px 18px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
+.pri{background:var(--yel);color:var(--k);border-color:var(--k)}
+button:hover{box-shadow:inset 0 0 0 2px var(--yel)}
+button:disabled{opacity:.35;cursor:default;box-shadow:none}
+:focus-visible{outline:4px solid light-dark(#0b5fff,#8fb8ff);outline-offset:2px}
+input[type=date],input[type=text],textarea{min-height:52px;border:3px solid var(--ink);background:var(--bg);padding:8px 12px;font-size:18px;width:100%}
+.err{color:var(--red);font-weight:700}.err:empty{display:none}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bee" viewBox="-150 -112 300 220"><g stroke-linejoin="round" stroke-linecap="round"><clipPath id="k1"><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z"/></clipPath><g fill="#fff" stroke="#111111" stroke-width="10"><g transform="scale(-1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g><g transform="scale(1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g></g><path d="M-11 78 L0 104 L11 78Z" fill="#111111" stroke="#111111" stroke-width="5"/><g fill="none" stroke="#111111" stroke-width="8"><path d="M-18 -72 Q-20 -98 -40 -102"/><path d="M18 -72 Q20 -98 40 -102"/></g><circle cx="-41" cy="-102" r="8" fill="#111111"/><circle cx="41" cy="-102" r="8" fill="#111111"/><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="#FFC400"/><g clip-path="url(#k1)" fill="none" stroke="#111111" stroke-width="19"><path d="M-84 0 Q0 48 84 0"/><path d="M-84 36 Q0 84 84 36"/></g><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="none" stroke="#111111" stroke-width="10"/><g fill="#111111"><ellipse cx="-30" cy="-32" rx="9" ry="11"/><ellipse cx="30" cy="-32" rx="9" ry="11"/><path d="M-17 -23 Q0 -17 17 -23 Q15 0 0 0 Q-15 0 -17 -23Z" stroke="#111111" stroke-width="3"/></g><circle cx="-27" cy="-36" r="3.6" fill="#fff"/><circle cx="33" cy="-36" r="3.6" fill="#fff"/></g></symbol><symbol id="beered" viewBox="-153 -115 306 226"><g stroke-linejoin="round" stroke-linecap="round"><clipPath id="k2"><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z"/></clipPath><g fill="#fff" stroke="#d3180c" stroke-width="15"><g transform="scale(-1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g><g transform="scale(1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g></g><path d="M-11 78 L0 104 L11 78Z" fill="#d3180c" stroke="#d3180c" stroke-width="5"/><g fill="none" stroke="#d3180c" stroke-width="8"><path d="M-18 -72 Q-20 -98 -40 -102"/><path d="M18 -72 Q20 -98 40 -102"/></g><circle cx="-41" cy="-102" r="8" fill="#d3180c"/><circle cx="41" cy="-102" r="8" fill="#d3180c"/><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="#FFC400"/><g clip-path="url(#k2)" fill="none" stroke="#111111" stroke-width="19"><path d="M-84 0 Q0 48 84 0"/><path d="M-84 36 Q0 84 84 36"/></g><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="none" stroke="#d3180c" stroke-width="15"/><g fill="#111111"><ellipse cx="-30" cy="-32" rx="9" ry="11"/><ellipse cx="30" cy="-32" rx="9" ry="11"/><path d="M-17 -23 Q0 -17 17 -23 Q15 0 0 0 Q-15 0 -17 -23Z" stroke="#111111" stroke-width="3"/></g><circle cx="-27" cy="-36" r="3.6" fill="#fff"/><circle cx="33" cy="-36" r="3.6" fill="#fff"/></g></symbol></svg>
+
+<style>
+#top{background:var(--yel);color:var(--k);border-bottom:4px solid var(--k)}
+#top .in{display:flex;align-items:stretch;gap:10px;padding-block:12px}
+#top a{color:var(--k);text-decoration:none;font-weight:700}
+.home{flex:none;width:58px;display:grid;place-items:center}.home svg{width:52px;height:44px}
+.tabs{display:grid;grid-template-columns:1fr 1fr .72fr;gap:5px;background:var(--k);padding:5px;width:min(100%,520px)}
+.tabs a{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.2;padding:4px 2px 5px;min-height:60px}
+.tabs svg{height:34px;width:100%}#top .tabs a[aria-current]{background:var(--k);color:#fff}
+.tabs a[aria-current] svg{background:#fff;margin-bottom:3px}
+.tabs .ch svg{height:30px;margin-bottom:4px}
+</style>
+<style>
+.back{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:2px solid var(--k)}
+.back a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.back a:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+<div class="back"><div class="in"><a href="../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg>Back to home page</a></div></div>
+<header id="top"><div class="in">
+<a class="home" href="#home" aria-label="Home"><svg aria-hidden="true"><use href="#bee"/></svg></a>
+<nav class="tabs" aria-label="Main">
+<a href="#fertility" data-tab="fertility" aria-label="2 Bee: fertility"><svg viewBox="0 234.2 1293.2 445.8" aria-hidden="true"><g transform="translate(366.1 0)"><path fill="#111111" transform="translate(-10.5 602.8) scale(0.2849 -0.2849)" d="M70 162Q168 243 224 295Q281 347 320 404Q359 461 359 515Q359 556 340 579Q321 602 283 602Q245 602 224 574Q202 545 202 493H37Q39 578 74 635Q108 692 164 719Q221 746 290 746Q409 746 470 685Q530 624 530 526Q530 419 457 328Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><g transform="translate(365.3 459.4) scale(1.32)"><g stroke-linejoin="round" stroke-linecap="round"><clipPath id="k3"><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z"/></clipPath><g fill="#fff" stroke="#111111" stroke-width="10"><g transform="scale(-1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g><g transform="scale(1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g></g><path d="M-11 78 L0 104 L11 78Z" fill="#111111" stroke="#111111" stroke-width="5"/><g fill="none" stroke="#111111" stroke-width="8"><path d="M-18 -72 Q-20 -98 -40 -102"/><path d="M18 -72 Q20 -98 40 -102"/></g><circle cx="-41" cy="-102" r="8" fill="#111111"/><circle cx="41" cy="-102" r="8" fill="#111111"/><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="#FFC400"/><g clip-path="url(#k3)" fill="none" stroke="#111111" stroke-width="19"><path d="M-84 0 Q0 48 84 0"/><path d="M-84 36 Q0 84 84 36"/></g><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="none" stroke="#111111" stroke-width="10"/><g fill="#111111"><ellipse cx="-30" cy="-32" rx="9" ry="11"/><ellipse cx="30" cy="-32" rx="9" ry="11"/><path d="M-17 -23 Q0 -17 17 -23 Q15 0 0 0 Q-15 0 -17 -23Z" stroke="#111111" stroke-width="3"/></g><circle cx="-27" cy="-36" r="3.6" fill="#fff"/><circle cx="33" cy="-36" r="3.6" fill="#fff"/></g></g></g></svg>Fertility</a>
+<a href="#contraception" data-tab="contraception" aria-label="Not 2 Bee: contraception"><svg viewBox="0 234.2 1293.2 445.8" aria-hidden="true"><g transform="translate(80.0 0)"><path fill="#111111" transform="translate(-17.7 600.0) scale(0.2849 -0.2849)" d="M690 0H519L233 433V0H62V702H233L519 267V702H690Z"/><path fill="#111111" transform="translate(196.6 600.0) scale(0.2849 -0.2849)" d="M28 279Q28 365 66 430Q104 496 170 531Q236 566 318 566Q400 566 466 531Q532 496 570 430Q608 365 608 279Q608 193 570 128Q531 62 464 27Q398 -8 316 -8Q234 -8 168 27Q103 62 66 127Q28 192 28 279ZM434 279Q434 346 400 382Q367 418 318 418Q268 418 235 382Q202 347 202 279Q202 212 234 176Q267 140 316 140Q365 140 400 176Q434 212 434 279Z"/><path fill="#111111" transform="translate(378.1 600.0) scale(0.2849 -0.2849)" d="M373 145V0H286Q193 0 141 46Q89 91 89 194V416H21V558H89V694H260V558H372V416H260V192Q260 167 272 156Q284 145 312 145Z"/><path fill="#111111" transform="translate(561.7 602.8) scale(0.2849 -0.2849)" d="M70 162Q168 243 224 295Q281 347 320 404Q359 461 359 515Q359 556 340 579Q321 602 283 602Q245 602 224 574Q202 545 202 493H37Q39 578 74 635Q108 692 164 719Q221 746 290 746Q409 746 470 685Q530 624 530 526Q530 419 457 328Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><g transform="translate(937.6 459.4) scale(1.32)"><g stroke-linejoin="round" stroke-linecap="round"><clipPath id="k4"><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z"/></clipPath><g fill="#fff" stroke="#111111" stroke-width="10"><g transform="scale(-1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g><g transform="scale(1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g></g><path d="M-11 78 L0 104 L11 78Z" fill="#111111" stroke="#111111" stroke-width="5"/><g fill="none" stroke="#111111" stroke-width="8"><path d="M-18 -72 Q-20 -98 -40 -102"/><path d="M18 -72 Q20 -98 40 -102"/></g><circle cx="-41" cy="-102" r="8" fill="#111111"/><circle cx="41" cy="-102" r="8" fill="#111111"/><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="#FFC400"/><g clip-path="url(#k4)" fill="none" stroke="#111111" stroke-width="19"><path d="M-84 0 Q0 48 84 0"/><path d="M-84 36 Q0 84 84 36"/></g><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="none" stroke="#111111" stroke-width="10"/><g fill="#111111"><ellipse cx="-30" cy="-32" rx="9" ry="11"/><ellipse cx="30" cy="-32" rx="9" ry="11"/><path d="M-17 -23 Q0 -17 17 -23 Q15 0 0 0 Q-15 0 -17 -23Z" stroke="#111111" stroke-width="3"/></g><circle cx="-27" cy="-36" r="3.6" fill="#fff"/><circle cx="33" cy="-36" r="3.6" fill="#fff"/></g></g></g></svg>Contraception</a>
+<a href="#chart" data-tab="chart" class="ch"><svg viewBox="0 0 60 34" aria-hidden="true"><path d="M4 24 L14 22 L22 25 L32 23 L40 9 L48 11 L56 8" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>Chart</a>
+</nav></div></header>
+
+<style>
+#home{overflow:clip;background:var(--yel);color:var(--k);text-align:center;padding-block:clamp(28px,6vw,64px)}
+#home h1{font-size:clamp(36px,7.4vw,76px)}#home .q{font-weight:700;font-size:clamp(20px,3.4vw,36px);margin-top:10px}
+#home .bee{width:clamp(150px,22vw,230px);aspect-ratio:1.2;margin:18px auto 14px;display:block;animation:land 1.1s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes land{from{transform:translate(70vw,60px) rotate(-22deg)}to{transform:none}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.4vw,14px);background:var(--k);padding:clamp(6px,1.4vw,14px);max-width:820px;margin:18px auto 0}
+.pick a{background:#fff;color:var(--k);text-decoration:none;padding:10px 6px 16px;font-weight:700;font-size:clamp(17px,2.6vw,24px);line-height:1.25}
+.pick a:hover{background:#ffe79a}.pick svg{width:100%;height:auto;display:block}.pick small{display:block;font-weight:500;font-size:15px}
+#home .more{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#home .more>*{background:#fff;color:var(--k);border-color:var(--k)}
+#home .fine{max-width:60ch;margin:22px auto 0;font-size:15px}
+</style>
+<main id="home" hidden><div class="in">
+<h1 tabindex="-1">To be or not to be?</h1><p class="q">This is the question.</p>
+<svg class="bee" aria-hidden="true"><use href="#bee"/></svg>
+<h2 style="font-size:24px">Pick your side</h2>
+<div class="pick"><a href="#fertility"><svg viewBox="0 234.2 1293.2 445.8" aria-hidden="true"><g transform="translate(366.1 0)"><path fill="#111111" transform="translate(-10.5 602.8) scale(0.2849 -0.2849)" d="M70 162Q168 243 224 295Q281 347 320 404Q359 461 359 515Q359 556 340 579Q321 602 283 602Q245 602 224 574Q202 545 202 493H37Q39 578 74 635Q108 692 164 719Q221 746 290 746Q409 746 470 685Q530 624 530 526Q530 419 457 328Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><g transform="translate(365.3 459.4) scale(1.32)"><g stroke-linejoin="round" stroke-linecap="round"><clipPath id="k5"><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z"/></clipPath><g fill="#fff" stroke="#111111" stroke-width="10"><g transform="scale(-1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g><g transform="scale(1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g></g><path d="M-11 78 L0 104 L11 78Z" fill="#111111" stroke="#111111" stroke-width="5"/><g fill="none" stroke="#111111" stroke-width="8"><path d="M-18 -72 Q-20 -98 -40 -102"/><path d="M18 -72 Q20 -98 40 -102"/></g><circle cx="-41" cy="-102" r="8" fill="#111111"/><circle cx="41" cy="-102" r="8" fill="#111111"/><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="#FFC400"/><g clip-path="url(#k5)" fill="none" stroke="#111111" stroke-width="19"><path d="M-84 0 Q0 48 84 0"/><path d="M-84 36 Q0 84 84 36"/></g><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="none" stroke="#111111" stroke-width="10"/><g fill="#111111"><ellipse cx="-30" cy="-32" rx="9" ry="11"/><ellipse cx="30" cy="-32" rx="9" ry="11"/><path d="M-17 -23 Q0 -17 17 -23 Q15 0 0 0 Q-15 0 -17 -23Z" stroke="#111111" stroke-width="3"/></g><circle cx="-27" cy="-36" r="3.6" fill="#fff"/><circle cx="33" cy="-36" r="3.6" fill="#fff"/></g></g></g></svg>Fertility<small>Trying to conceive</small></a><a href="#contraception"><svg viewBox="0 234.2 1293.2 445.8" aria-hidden="true"><g transform="translate(80.0 0)"><path fill="#111111" transform="translate(-17.7 600.0) scale(0.2849 -0.2849)" d="M690 0H519L233 433V0H62V702H233L519 267V702H690Z"/><path fill="#111111" transform="translate(196.6 600.0) scale(0.2849 -0.2849)" d="M28 279Q28 365 66 430Q104 496 170 531Q236 566 318 566Q400 566 466 531Q532 496 570 430Q608 365 608 279Q608 193 570 128Q531 62 464 27Q398 -8 316 -8Q234 -8 168 27Q103 62 66 127Q28 192 28 279ZM434 279Q434 346 400 382Q367 418 318 418Q268 418 235 382Q202 347 202 279Q202 212 234 176Q267 140 316 140Q365 140 400 176Q434 212 434 279Z"/><path fill="#111111" transform="translate(378.1 600.0) scale(0.2849 -0.2849)" d="M373 145V0H286Q193 0 141 46Q89 91 89 194V416H21V558H89V694H260V558H372V416H260V192Q260 167 272 156Q284 145 312 145Z"/><path fill="#111111" transform="translate(561.7 602.8) scale(0.2849 -0.2849)" d="M70 162Q168 243 224 295Q281 347 320 404Q359 461 359 515Q359 556 340 579Q321 602 283 602Q245 602 224 574Q202 545 202 493H37Q39 578 74 635Q108 692 164 719Q221 746 290 746Q409 746 470 685Q530 624 530 526Q530 419 457 328Q384 236 271 149H541V10H39V137Q73 164 70 162Z"/><g transform="translate(937.6 459.4) scale(1.32)"><g stroke-linejoin="round" stroke-linecap="round"><clipPath id="k6"><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z"/></clipPath><g fill="#fff" stroke="#111111" stroke-width="10"><g transform="scale(-1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g><g transform="scale(1 1)"><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(56 14) rotate(108) scale(.7)"/><path d="M0 6 C-26 -16 -40 -52 -33 -78 C-25 -106 25 -106 33 -78 C40 -52 26 -16 0 6Z" transform="translate(54 0) rotate(66) scale(.95)"/></g></g><path d="M-11 78 L0 104 L11 78Z" fill="#111111" stroke="#111111" stroke-width="5"/><g fill="none" stroke="#111111" stroke-width="8"><path d="M-18 -72 Q-20 -98 -40 -102"/><path d="M18 -72 Q20 -98 40 -102"/></g><circle cx="-41" cy="-102" r="8" fill="#111111"/><circle cx="41" cy="-102" r="8" fill="#111111"/><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="#FFC400"/><g clip-path="url(#k6)" fill="none" stroke="#111111" stroke-width="19"><path d="M-84 0 Q0 48 84 0"/><path d="M-84 36 Q0 84 84 36"/></g><path d="M0 -76 C46 -76 74 -42 74 2 C74 48 42 82 0 82 C-42 82 -74 48 -74 2 C-74 -42 -46 -76 0 -76Z" fill="none" stroke="#111111" stroke-width="10"/><g fill="#111111"><ellipse cx="-30" cy="-32" rx="9" ry="11"/><ellipse cx="30" cy="-32" rx="9" ry="11"/><path d="M-17 -23 Q0 -17 17 -23 Q15 0 0 0 Q-15 0 -17 -23Z" stroke="#111111" stroke-width="3"/></g><circle cx="-27" cy="-36" r="3.6" fill="#fff"/><circle cx="33" cy="-36" r="3.6" fill="#fff"/></g></g></g></svg>Contraception<small>Avoiding pregnancy</small></a></div>
+<div class="more"><button data-act="sample">Try a sample cycle</button><a class="btn" href="#chart">Compare the methods</a></div>
+<p class="fine"><b>It reads today’s signs from your first cycle. Predicting your own pattern takes 12.</b> Already track in another app? You can bring your history with you.</p>
+<p class="fine">Interactive educational fertility guide, not medical advice. To avoid pregnancy, learn the method with a qualified teacher.</p>
+</div></main>
+
+<style>
+#track{padding-top:18px}
+.demo{background:var(--ink);color:var(--bg);padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+.demo b{flex:1 1 200px}.demo button{border-color:var(--bg);flex:1 1 auto;padding-inline:12px}
+.note{background:var(--card);padding:10px 14px;font-size:15px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{border:4px solid var(--ink);padding:16px}
+.dayb{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;text-align:center;margin-bottom:14px}
+.dayb button{padding:0;font-size:22px}.dayb h1{font-size:clamp(22px,4vw,28px)}.dayb p{font-size:15px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.steps button{font-size:14px;padding:6px 4px;border-width:2px;min-height:46px;font-weight:500}
+.steps [aria-current]{background:var(--ink);color:var(--bg);font-weight:700}
+.qh{font-size:22px;margin-bottom:4px}.qs{color:var(--mut);font-size:15px;margin-bottom:12px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pics button{flex-direction:column;justify-content:flex-start;padding:0 0 8px;gap:0;font-size:16px;border-width:3px}
+.pics svg{width:100%;aspect-ratio:1.95;background:#fff6d6;border-bottom:3px solid var(--ink);margin-bottom:7px}
+.pics small{font-weight:500;font-size:13.5px;color:var(--mut);padding:2px 6px 0;line-height:1.3}
+.pics [aria-pressed=true],.tri [aria-pressed=true]{background:var(--yel);color:var(--k);border-color:var(--k);box-shadow:0 0 0 3px var(--k)}
+.pics [aria-pressed=true] small{color:var(--k)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri button{min-height:84px;padding:8px 4px}
+.trow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}.trow input{font-size:28px;font-weight:700;min-height:64px}
+.trow span{align-self:center;font-weight:700;font-size:22px}
+.ck{display:flex;gap:12px;align-items:center;min-height:52px;font-size:15px;line-height:1.35}.ck input{width:28px;height:28px;flex:none;accent-color:#111}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.row>*{flex:1 1 130px}
+.alert{border:3px solid var(--red);background:var(--redbg);padding:12px 14px;margin-top:14px;font-size:15px}
+.alert .row{margin-top:8px}
+</style>
+<style>
+.ans{border:4px solid var(--ink);padding:18px;position:relative;overflow:hidden}
+.ans .h{display:flex;gap:12px;align-items:center;font-weight:700;font-size:clamp(24px,4.6vw,32px);line-height:1.12}
+.ic{flex:none;width:44px;height:44px}
+.ans p{margin-top:10px}
+.ans.red{background:var(--redbg);border-color:var(--red)}.ans.red .h{color:var(--red)}
+.ans.green{background:var(--grnbg);border-color:var(--grn)}.ans.green .h{color:var(--grn)}
+.ans.split{background:linear-gradient(var(--redbg) 0 45%,var(--grnbg) 45%);border-color:var(--grn)}
+.ans.peak{background:var(--yel);color:var(--k);border-color:var(--k);border-width:8px;animation:flood .7s both .9s}
+@keyframes flood{0%{box-shadow:0 0 0 0 var(--yel);transform:none}45%{box-shadow:0 0 0 12px var(--yel);transform:scale(1.02)}100%{box-shadow:0 0 0 5px var(--yel);transform:none}}
+.bees{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff;border:4px solid var(--k);padding:22px 8px 14px;margin-top:14px}
+.bees svg{width:100%;aspect-ratio:1.2;overflow:visible;opacity:.18}
+.bees .on{opacity:1}.bees .new{animation:hop .8s both}
+@keyframes hop{0%{opacity:.18;transform:scale(.85)}35%{opacity:1;transform:translateY(-22px) scale(1.25) rotate(-12deg)}55%{transform:translateY(-20px) scale(1.25) rotate(12deg)}75%{transform:translateY(0) scale(1.08) rotate(-5deg)}100%{opacity:1;transform:none}}
+.lh{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-top:4px}
+.exc{border:4px solid #111;background:#ffe79a;color:#111;padding:16px;margin-top:14px;outline-offset:3px}.exc .h{display:flex;gap:12px;align-items:center;font-size:21px}.exc ul{margin:10px 0 0;padding-left:20px}.exc li{margin-top:6px}.exc p{margin-top:10px}.exc button{border-color:#111}.exc button:not(.pri){background:#fff;color:#111}
+.askb{background:var(--bg);color:var(--ink);border-color:var(--ink)}.askb .ask1{border-top:2px solid var(--line);margin-top:12px}.askb .sm{font-size:15px;color:var(--mut)}.askb button:not(.pri){background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.rbig{width:78px;height:66px;margin-left:auto;flex:none}.rbp{width:58px;height:50px;flex:none;background:#fff;border-radius:50%;padding:5px}.days .rbd{width:30px;height:25px;background:#fff;border-radius:9px;padding:1px}.leg .rbd{width:26px;height:22px;background:#fff}
+.need{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.need li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;border-left:8px solid var(--line);padding:6px 0 6px 12px}.need li.yes{border-color:var(--yel)}.lead{font-size:18px}
+.twelve{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;background:#fff;border:3px solid #111;padding:8px;margin:10px 0}.twelve svg{width:100%;aspect-ratio:1.2;opacity:.18}.twelve .on{opacity:1}@media(max-width:520px){.twelve{grid-template-columns:repeat(6,minmax(0,1fr))}.need li{grid-template-columns:minmax(0,1fr);gap:0}}
+.cnt{margin-top:12px;width:100%;border-width:2px;font-size:15px;min-height:44px;font-weight:500}
+.found{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.found li{border:3px solid var(--ink);padding:8px;font-size:14px;line-height:1.25}.found b{display:block;font-size:28px}.found .y{background:var(--yel);color:#111;border-color:#111}
+details{margin-top:12px}summary{min-height:44px;font-weight:700;cursor:pointer;padding:10px 0}.apps{margin:0;padding-left:20px}.apps li{margin-top:8px}
+.prov{background:var(--redbg);color:var(--ink);border-color:var(--red)}.prov .h{color:var(--red)}
+.fl{display:inline-grid;place-items:center;width:18px;height:18px;background:#ffc400;color:#111;border:2px solid #111;font-size:13px;line-height:1;font-weight:700;margin-left:3px}.leg .fl{margin-left:0}#pin .pw{font-weight:700}#pin .fl{margin:0 3px 0 0}
+.next{background:var(--bg);color:var(--ink);border:3px solid var(--ink);padding:12px 14px;margin-top:14px}
+.next h3{font-size:18px}.next ul{margin:6px 0 0;padding-left:20px}.next li{margin-top:4px}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.chks>div{background:var(--bg);color:var(--ink);border:2px solid var(--ink);padding:10px}.chks b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-size:15px}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:7px 0 5px}.bar i{height:18px;border:2px solid var(--ink);background:var(--bg)}.bar .on{background:var(--yel)}.bar.t .on{background:var(--ink)}
+.chks small{font-size:13px;line-height:1.3;display:block}
+</style>
+<style>
+.cal{margin-top:26px}.cal h2,.sec h2{font-size:clamp(23px,3.4vw,30px);margin-bottom:6px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:12px}
+@media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days button{flex-direction:column;gap:1px;padding:4px 0 5px;min-height:88px;border:2px solid var(--line);font-size:13px;font-weight:500;justify-content:flex-start;line-height:1.2}
+.days .n{font-size:18px;font-weight:700}.days svg{width:22px;height:22px}
+.days i{width:16px;height:16px;border-radius:50%;margin-top:2px}.days i.none{border:2px dotted currentColor;opacity:.55}
+.days .r{background:var(--rs);color:#fff;border-color:var(--rs)}.days .g{background:var(--gs);color:var(--gst);border-color:var(--grn)}
+.days .s{background:linear-gradient(var(--rs) 50%,#d9f0e2 50%);color:#fff;border-color:var(--grn)}.days .s .t{color:#176038}
+.days .b1{background:light-dark(#fffaf0,#2a2719)}.days .b2{background:#fff0b8;color:#111}.days .b3{background:#ffe07a;color:#111}.days .b4{background:#ffd23d;color:#111}.days .b5{background:var(--yel);color:#111;border-color:#111;box-shadow:inset 0 0 0 2px #111}
+.days .fut{border-style:dashed;background:none;opacity:1;color:var(--mut)}
+.days .sel{outline:4px solid light-dark(#111,#fff);outline-offset:1px;z-index:1}
+.days .pop{animation:pop .5s both}@keyframes pop{0%{transform:scale(.5);opacity:.3}65%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+.m0{background:#c9c5ba}.m1{background:#fff0b8;box-shadow:0 0 0 1.5px #111}.m2{background:#ffd95c;box-shadow:0 0 0 1.5px #111}.m3{background:#ffc400;box-shadow:0 0 0 3px #111}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px;color:var(--mut)}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:14px;height:14px;border-radius:50%;display:inline-block}.leg svg{width:18px;height:18px}
+.curve{border:3px solid var(--ink);padding:8px}.curve svg{display:block;width:100%;height:300px}
+.sec{margin-top:36px}.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 26px;margin-top:12px}
+.tips article{border-top:6px solid var(--yel);padding-top:10px}.tips h3{font-size:19px;margin-bottom:4px}.tips p{color:var(--mut)}
+.data{border:3px solid var(--ink);padding:16px;margin-top:12px}.data textarea{min-height:110px;font:13px/1.4 monospace;margin-top:10px}
+footer{background:#111;color:#fff;border-top:6px solid var(--yel);margin-top:40px;padding-block:20px;font-size:14px}
+</style>
+<main id="track" hidden><div class="in"><div id="tb"></div></div></main>
+
+<style>
+#chart{padding-top:22px}#chart h1{font-size:clamp(26px,4.4vw,40px);max-width:24ch}#chart .ld{max-width:62ch;margin-top:8px;color:var(--mut)}
+.ctl{background:var(--yel);color:var(--k);border:4px solid var(--k);padding:12px 16px;margin-top:16px}
+.ctl label{font-weight:700;font-size:18px}.ctl output{font-size:26px;font-weight:700}
+input[type=range]{width:100%;height:56px;-webkit-appearance:none;appearance:none;background:linear-gradient(#111,#111) center/100% 6px no-repeat;margin:0;display:block}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:54px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2258%22%20height%3D%2252%22%20viewBox%3D%22-150%20-112%20300%20220%22%20aria-hidden%3D%22true%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3CclipPath%20id%3D%22ct%22%3E%3Cpath%20d%3D%22M0%20-76%20C46%20-76%2074%20-42%2074%202%20C74%2048%2042%2082%200%2082%20C-42%2082%20-74%2048%20-74%202%20C-74%20-42%20-46%20-76%200%20-76Z%22/%3E%3C/clipPath%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%23111111%22%20stroke-width%3D%2210%22%3E%3Cg%20transform%3D%22scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2856%2014%29%20rotate%28108%29%20scale%28.7%29%22/%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2854%200%29%20rotate%2866%29%20scale%28.95%29%22/%3E%3C/g%3E%3Cg%20transform%3D%22scale%281%201%29%22%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2856%2014%29%20rotate%28108%29%20scale%28.7%29%22/%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2854%200%29%20rotate%2866%29%20scale%28.95%29%22/%3E%3C/g%3E%3C/g%3E%3Cpath%20d%3D%22M-11%2078%20L0%20104%20L11%2078Z%22%20fill%3D%22%23111111%22%20stroke%3D%22%23111111%22%20stroke-width%3D%225%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%228%22%3E%3Cpath%20d%3D%22M-18%20-72%20Q-20%20-98%20-40%20-102%22/%3E%3Cpath%20d%3D%22M18%20-72%20Q20%20-98%2040%20-102%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-41%22%20cy%3D%22-102%22%20r%3D%228%22%20fill%3D%22%23111111%22/%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%22-102%22%20r%3D%228%22%20fill%3D%22%23111111%22/%3E%3Cpath%20d%3D%22M0%20-76%20C46%20-76%2074%20-42%2074%202%20C74%2048%2042%2082%200%2082%20C-42%2082%20-74%2048%20-74%202%20C-74%20-42%20-46%20-76%200%20-76Z%22%20fill%3D%22%23FFC400%22/%3E%3Cg%20clip-path%3D%22url%28%23ct%29%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%2219%22%3E%3Cpath%20d%3D%22M-84%200%20Q0%2048%2084%200%22/%3E%3Cpath%20d%3D%22M-84%2036%20Q0%2084%2084%2036%22/%3E%3C/g%3E%3Cpath%20d%3D%22M0%20-76%20C46%20-76%2074%20-42%2074%202%20C74%2048%2042%2082%200%2082%20C-42%2082%20-74%2048%20-74%202%20C-74%20-42%20-46%20-76%200%20-76Z%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%2210%22/%3E%3Cg%20fill%3D%22%23111111%22%3E%3Cellipse%20cx%3D%22-30%22%20cy%3D%22-32%22%20rx%3D%229%22%20ry%3D%2211%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%22-32%22%20rx%3D%229%22%20ry%3D%2211%22/%3E%3Cpath%20d%3D%22M-17%20-23%20Q0%20-17%2017%20-23%20Q15%200%200%200%20Q-15%200%20-17%20-23Z%22%20stroke%3D%22%23111111%22%20stroke-width%3D%223%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-27%22%20cy%3D%22-36%22%20r%3D%223.6%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%22-36%22%20r%3D%223.6%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;cursor:grab}input[type=range]::-moz-range-thumb{width:58px;height:54px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2258%22%20height%3D%2252%22%20viewBox%3D%22-150%20-112%20300%20220%22%20aria-hidden%3D%22true%22%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3CclipPath%20id%3D%22ct%22%3E%3Cpath%20d%3D%22M0%20-76%20C46%20-76%2074%20-42%2074%202%20C74%2048%2042%2082%200%2082%20C-42%2082%20-74%2048%20-74%202%20C-74%20-42%20-46%20-76%200%20-76Z%22/%3E%3C/clipPath%3E%3Cg%20fill%3D%22%23fff%22%20stroke%3D%22%23111111%22%20stroke-width%3D%2210%22%3E%3Cg%20transform%3D%22scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2856%2014%29%20rotate%28108%29%20scale%28.7%29%22/%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2854%200%29%20rotate%2866%29%20scale%28.95%29%22/%3E%3C/g%3E%3Cg%20transform%3D%22scale%281%201%29%22%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2856%2014%29%20rotate%28108%29%20scale%28.7%29%22/%3E%3Cpath%20d%3D%22M0%206%20C-26%20-16%20-40%20-52%20-33%20-78%20C-25%20-106%2025%20-106%2033%20-78%20C40%20-52%2026%20-16%200%206Z%22%20transform%3D%22translate%2854%200%29%20rotate%2866%29%20scale%28.95%29%22/%3E%3C/g%3E%3C/g%3E%3Cpath%20d%3D%22M-11%2078%20L0%20104%20L11%2078Z%22%20fill%3D%22%23111111%22%20stroke%3D%22%23111111%22%20stroke-width%3D%225%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%228%22%3E%3Cpath%20d%3D%22M-18%20-72%20Q-20%20-98%20-40%20-102%22/%3E%3Cpath%20d%3D%22M18%20-72%20Q20%20-98%2040%20-102%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-41%22%20cy%3D%22-102%22%20r%3D%228%22%20fill%3D%22%23111111%22/%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%22-102%22%20r%3D%228%22%20fill%3D%22%23111111%22/%3E%3Cpath%20d%3D%22M0%20-76%20C46%20-76%2074%20-42%2074%202%20C74%2048%2042%2082%200%2082%20C-42%2082%20-74%2048%20-74%202%20C-74%20-42%20-46%20-76%200%20-76Z%22%20fill%3D%22%23FFC400%22/%3E%3Cg%20clip-path%3D%22url%28%23ct%29%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%2219%22%3E%3Cpath%20d%3D%22M-84%200%20Q0%2048%2084%200%22/%3E%3Cpath%20d%3D%22M-84%2036%20Q0%2084%2084%2036%22/%3E%3C/g%3E%3Cpath%20d%3D%22M0%20-76%20C46%20-76%2074%20-42%2074%202%20C74%2048%2042%2082%200%2082%20C-42%2082%20-74%2048%20-74%202%20C-74%20-42%20-46%20-76%200%20-76Z%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%2210%22/%3E%3Cg%20fill%3D%22%23111111%22%3E%3Cellipse%20cx%3D%22-30%22%20cy%3D%22-32%22%20rx%3D%229%22%20ry%3D%2211%22/%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%22-32%22%20rx%3D%229%22%20ry%3D%2211%22/%3E%3Cpath%20d%3D%22M-17%20-23%20Q0%20-17%2017%20-23%20Q15%200%200%200%20Q-15%200%20-17%20-23Z%22%20stroke%3D%22%23111111%22%20stroke-width%3D%223%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22-27%22%20cy%3D%22-36%22%20r%3D%223.6%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%22-36%22%20r%3D%223.6%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;cursor:grab}
+.ctl .row{margin-top:4px}.ctl button{background:#fff;color:#111;border-color:#111;flex:1 1 80px}.ctl [aria-pressed=true]{background:#111;color:#fff}
+.mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.mis div{border:3px solid var(--ink);padding:10px clamp(5px,2vw,10px);font-size:clamp(13px,3.6vw,14px);line-height:1.3}
+.mis b{display:block;font-size:38px;line-height:1}.mis .bad{background:var(--redbg)}.mis .bad b{color:var(--red)}.mis .ok{background:var(--grnbg)}.mis .ok b{color:var(--grn)}.mis .us{background:var(--yel);color:#111}
+.plot{border:3px solid var(--ink);padding:8px;margin-top:12px}.plot svg{display:block;width:100%}
+</style>
+<main id="chart" hidden><div class="in">
+<h1 tabindex="-1">Mucus catches the fertile days other methods miss</h1>
+<p class="ld">Drag the bee to move ovulation. The red cells with a “!” are fertile days that a method wrongly calls safe.</p>
+<div class="ctl"><label for="ov">Ovulation on day <output id="ovo"></output></label>
+<input type="range" id="ov" min="10" max="24" value="11">
+<div class="row"><button data-ov="10">Early</button><button data-ov="14">Typical</button><button data-ov="20">Late</button><button id="fev">Fever</button></div></div>
+<div class="mis" id="mis"></div>
+<div class="plot"><svg id="cmp" role="img" aria-label="Temperature, mucus and the days each method marks fertile"></svg></div>
+<div class="leg" id="cleg"></div>
+<div class="tips" id="rules" style="margin-top:26px"></div>
+<p class="mut" style="margin-top:18px;font-size:14px">Sample cycle, simplified for illustration. Real cycles vary. In this picture the Standard Days Method marks days 8 to 19, temperature only opens on day 6, and Sensiplan opens on day 6 or at the first mucus.</p>
+</div></main>
+
+<style>
+.fin{background:var(--yel);color:var(--k);border-top:4px solid var(--k);margin-top:40px;padding-block:22px}.fin .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.fin b{font-size:21px}.fin .btn{background:var(--k);color:#fff;border-color:var(--k)}.fin .btn:hover,.demo .btn:hover{text-decoration:underline;text-underline-offset:4px}.fin+footer{margin-top:0;border-top:0}#home:not([hidden])~.fin{margin-top:0}
+.demo .btn{flex:1 1 auto;border-color:var(--bg)}@media(max-width:480px){.fin .btn{width:100%}}
+</style>
+<div class="fin"><div class="in"><b>Finished with the demo?</b><a class="btn" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h12V9.5"/></svg>Back to home page</a></div></div>
+<footer><div class="in">Clinical content by Davya Brody, CNM, ANP-BC. Interactive educational fertility guide, not medical advice.</div></footer>
+
+<style>
+#pin{position:fixed;inset:auto 0 0;z-index:20;border:0;border-top:4px solid #111;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);display:block;min-height:0;text-align:left;width:100%;font-weight:500;box-shadow:0 -4px 18px #0003}
+#pin .in{display:flex;gap:12px;align-items:center}#pin .ic{width:42px;height:42px}
+#pin strong{display:block;font-size:18px;line-height:1.2}#pin span{display:block;font-size:14px;line-height:1.35;margin-top:2px}
+#pin.red{background:var(--rs);color:#fff}#pin.green{background:#d9f0e2;color:#0f4a2a}#pin.split{background:linear-gradient(100deg,var(--rs) 0 62%,#176038 62%);color:#fff}#pin.peak{background:var(--yel);color:#111}
+#pin .mb{display:flex;flex:none;gap:1px;margin:0}#pin .mb svg{width:30px;height:25px;opacity:.2}#pin .mb .on{opacity:1}
+@media(max-width:480px){#pin .mb svg{width:21px;height:18px}}
+</style>
+<button id="pin" hidden><div class="in"></div></button>
+<div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+// ---------- Cycle rules (no page code here, so they can be tested on their own) ----------
+// Dates are whole day numbers. A log is {m:0-3 mucus, t:temperature in °C, x:true if the reading may be off, b:'none'|'spot'|'period'}.
+const E = (() => {
+  const EPS = 1e-6;
+  const toN = iso => { const [y, m, d] = iso.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+  const toISO = n => new Date(n * 864e5).toISOString().slice(0, 10);
+  const lg = (L, d) => L[d] || {};
+
+  // Only what the person logged here can close the window or open early days. Imported values (im, it) are left out.
+  const own = L => L.map(l => { if (!l || (!l.im && !l.it)) return l; const o = { ...l }; if (l.im) delete o.m; if (l.it) { delete o.t; delete o.x; } return o; });
+
+  // Mucus: the peak is the last day of the best mucus so far. An unlogged day after it restarts the count of 3.
+  function mucus(L, D) {
+    let best = 0, peak = 0, from = 0, gap = false;
+    for (let d = 1; d <= D; d++) {
+      const q = lg(L, d).m;
+      if (q == null) { if (peak) { from = d; gap = true; } }
+      else if (q >= 1 && q >= best) { best = q; peak = from = d; gap = false; }
+    }
+    return { best, peak, gap, n: peak ? Math.min(3, D - from) : 0 };
+  }
+  // Temperature: 3 readings above the highest of the 6 before them, the third at least 0.2 °C above.
+  // Disturbed and missing readings never count. If readings fall back to the line, the count starts again.
+  function temp(L, D) {
+    const v = [];
+    for (let d = 1; d <= D; d++) { const l = lg(L, d); if (l.t != null && !l.x) v.push({ d, t: l.t }); }
+    let run = null;
+    for (let i = 6; i < v.length; i++) {
+      const cover = Math.max(...v.slice(i - 6, i).map(a => a.t));
+      if (!v.slice(i).every(a => a.t > cover + EPS)) continue;
+      const n = v.length - i, done = n >= 3 && v[i + 2].t >= cover + .2 - EPS;
+      const r = { cover, first: v[i].d, n: done ? 3 : Math.min(n, 2), done, low3: n >= 3 && !done, highs: v.slice(i).map(a => a.d) };
+      if (done) return { ...r, valid: v.length };
+      if (!run) run = r;
+    }
+    if (run) return { ...run, valid: v.length };
+    return { n: 0, done: false, valid: v.length, cover: v.length >= 6 ? Math.max(...v.slice(-6).map(a => a.t)) : null, highs: [] };
+  }
+  function closeDay(L, D) {
+    L = own(L);
+    for (let d = 1; d <= D; d++) if (mucus(L, d).n >= 3 && temp(L, d).done) return d;
+    return 0;
+  }
+  // mt marks a temperature the person logged as missed: it never counts, and it does not make a cycle atypical.
+  // ok marks an odd reading they confirmed as right. Until one of those is set, the page asks (out.ask) before calling the cycle atypical.
+  // Exceptions: things in this cycle that the standard rules don't cover. Today is not "missed" until tomorrow.
+  function exceptions(L, D) {
+    const all = L; L = own(L); const c = closeDay(L, D), end = c || D, out = { mucus: [], off: [], pattern: '', patternDay: 0, ask: { temp: [], off: [], pattern: '', patternDay: 0 } };
+    if (all.some(Boolean) && all.every(l => !l || l.i)) return { ...out, any: false, asking: false };
+    let m0 = 0, t0 = 0; for (let d = end; d >= 1; d--) { if (lg(L, d).m != null) m0 = d; if (lg(L, d).t != null || lg(L, d).mt) t0 = d; }
+    for (let d = 1; d <= end; d++) { const l = lg(L, d), past = d < D;
+      if (m0 && d > m0 && l.m == null && !lg(all, d).im && past) out.mucus.push(d);
+      if (t0 && d > t0 && l.t == null && !lg(all, d).it && !l.mt && past) out.ask.temp.push(d);
+      if (l.t != null && l.x && !l.mt) (l.ok ? out : out.ask).off.push(d); }
+    if (!c) { // a rise that only Sensiplan's exception rules could complete
+      const v = [], w = []; for (let d = 1; d <= D; d++) { const l = lg(L, d); if (l.t != null && !l.x) { v.push(l.t); w.push(d); } }
+      const hit = (kind, d) => { const o = lg(L, d).ok ? out : out.ask; o.pattern = kind; o.patternDay = d; };
+      for (let i = 6; i + 2 < v.length && !out.pattern && !out.ask.pattern; i++) { const cv = Math.max(...v.slice(i - 6, i)), a = v.slice(i, i + 4).map(t => t > cv + EPS);
+        if (!a[0] || v[i + 1] < cv - .15) continue;
+        if (a[1] && a[2] && v[i + 2] < cv + .2 - EPS && Math.max(v[i], v[i + 1]) >= cv + .1 - EPS) hit('third', w[i + 2]);
+        else if (a.length === 4 && a[1] !== a[2] && v[i] >= cv + .1 - EPS && v[i + 3] >= cv + .2 - EPS) hit('dip', w[a[1] ? i + 2 : i + 1]); } }
+    out.any = !!(out.mucus.length || out.off.length || out.pattern);
+    out.asking = !!(out.ask.temp.length || out.ask.off.length || out.ask.pattern);
+    return out;
+  }
+  // A period logged well into the cycle means a new cycle has probably started.
+  const lateperiod = (L, D) => D >= 10 && lg(L, D).b === 'period';
+
+  function avoid(L, D, prior, atypical, pat) {
+    L = own(L); const limit = pat ? pat.limit : 5;
+    const m = mucus(L, D), t = temp(L, D), c = closeDay(L, D), l = lg(L, D), r = { m, t, close: c, D, limit, earliest: pat ? pat.earliest : 0 };
+    if (D > 60) return { ...r, s: 'red', why: 'long' };
+    for (let d = 10; d <= D; d++) if (lateperiod(L, d)) return { ...r, s: 'red', why: 'newcycle', pd: d };
+    if (atypical) return { ...r, s: 'red', why: 'atypical' };
+    if (c && D > c) return l.m === 3 ? { ...r, s: 'red', why: 'check' } : { ...r, s: 'green', why: 'closed' };
+    if (c && D === c) return { ...r, s: 'split', why: 'closing' };
+    if (l.m == null) return { ...r, s: 'todo', why: 'todo' };
+    let clean = true, all = true;
+    for (let d = 1; d <= D; d++) { const q = lg(L, d).m; if (q == null) all = false; else if (q > 0) clean = false; }
+    if (D <= 5 && clean) {
+      if (prior && D > limit) return { ...r, s: 'red', why: 'earlyshort' };
+      if (prior && all) return { ...r, s: 'green', why: 'early' };
+      return { ...r, s: 'red', why: prior ? 'earlygap' : 'earlynew' };
+    }
+    return { ...r, s: 'red', why: m.peak && m.n > 0 ? 'counting' : l.m > 0 ? 'mucus' : 'open' };
+  }
+  function conceive(L, D) {
+    const m = mucus(L, D), t = temp(own(L), D), c = closeDay(L, D), l = lg(L, D), r = { m, t, close: c, D };
+    const since = m.best === 3 ? D - m.peak : -1;
+    if (D > 60) return { ...r, bees: 0, why: 'long' };
+    for (let d = 10; d <= D; d++) if (lateperiod(L, d)) return { ...r, bees: 0, why: 'newcycle', pd: d };
+    if (c && D >= c && l.m !== 3) return { ...r, bees: 0, why: 'passed' };
+    if (l.m == null) return { ...r, bees: 0, why: 'todo' };
+    if (c && D > c) return { ...r, bees: 5, why: 'check' };
+    if (l.m === 3) return { ...r, bees: 5, why: 'peak' };
+    if (since === 1 || since === 2) return { ...r, bees: 4, why: 'after' };
+    if (since >= 3) return { ...r, bees: 1, why: 'likelypassed' };
+    if (l.b === 'period' && l.m < 2) return { ...r, bees: 1, why: 'period' };
+    return { ...r, bees: l.m + 1, why: ['dry', 'moist', 'sticky'][l.m] };
+  }
+  // All cycles from saved data: {starts:[iso], days:{iso:log}, prior}
+  function cycle(data, n) {
+    const s = data.starts.map(toN).sort((a, b) => a - b), i = s.filter(x => x <= n).length - 1;
+    if (i < 0) return null;
+    const L = [], end = i + 1 < s.length ? s[i + 1] - 1 : Infinity;
+    for (const k in data.days) { const d = toN(k); if (d >= s[i] && d <= end) L[d - s[i] + 1] = data.days[k]; }
+    return { start: s[i], end, L, atypical: !!(data.atypical && data.atypical[toISO(s[i])]), index: i, D: n - s[i] + 1 };
+  }
+  // Days 1 to 5 need a confirmed rise in the cycle just before this one.
+  function prior(data, n) {
+    const c = cycle(data, n); if (!c) return false; if (!c.index) return !!data.prior;
+    const s = data.starts.map(toN).sort((a, b) => a - b)[c.index - 1], p = cycle(data, s); if (p.atypical) return false;
+    return own(p.L).some(l => l && l.m != null) ? !!closeDay(p.L, c.start - s) : !!data.prior && !p.L.some(l => l && !l.i);
+  }
+  // What the finished cycles before day n show. Imported cycles count here. A first higher reading on day 12 or earlier
+  // shortens the early infertile days at once (that day minus 8); later ones never lengthen them past day 5 in this tool.
+  function pattern(data, n) {
+    const s = data.starts.map(toN).filter(x => x <= n).sort((a, b) => a - b), lens = [], firsts = [];
+    for (let i = 0; i + 1 < s.length; i++) { const len = s[i + 1] - s[i]; if (len > 90) continue; lens.push(len); const t = temp(cycle(data, s[i]).L, len); if (t.done) firsts.push(t.first); }
+    const earliest = firsts.length ? Math.min(...firsts) : 0;
+    return { lens, firsts, earliest, latest: firsts.length ? Math.max(...firsts) : 0, count: firsts.length, limit: earliest ? Math.max(0, Math.min(5, earliest - 8)) : 5 };
+  }
+  // How many cycles up to day n were atypical: an exception in the entries, or the setting turned on.
+  function atypicalCount(data, n) {
+    const s = data.starts.map(toN).filter(x => x <= n).sort((a, b) => a - b); let k = 0;
+    s.forEach((x, i) => { const last = i + 1 < s.length ? s[i + 1] - 1 : n, c = cycle(data, x); if (c.atypical || exceptions(c.L, last - x + 1).any) k++; });
+    return k;
+  }
+  return { own, pattern, atypicalCount, exceptions, toN, toISO, mucus, temp, closeDay, avoid, conceive, cycle, prior };
+})();
+if (typeof module !== 'undefined') module.exports = E;
+
+// ---------- Reading files from other apps (runs on the device; nothing is uploaded) ----------
+// Result: {source, days:{iso:{b,t,x,m}}, ambiguous, first, last, n:{periodDays,temps,mucus}}
+const I = (() => {
+  const MU = { dry: 0, none: 0, nothing: 0, absent: 0, moist: 1, damp: 1, sticky: 2, creamy: 2, tacky: 2, cloudy: 2, eggwhite: 3, 'egg white': 3, egg_white: 3, watery: 3, wet: 3, slippery: 3, stretchy: 3, clear: 3 };
+  const mucus = v => { const s = String(v || '').toLowerCase().trim(); if (!s) return null; const f = Object.keys(MU).filter(k => s.includes(k)).map(k => MU[k]); return f.length ? Math.max(...f) : null; };
+  const real = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return y > 1970 && y < 2200 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null; };
+  function date(v, dmy) {
+    const s = String(v == null ? '' : v).trim(); let m;
+    if ((m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))) return real(+m[1], +m[2], +m[3]);
+    if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/))) return real(+m[3], +m[2], +m[1]);
+    if ((m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/))) return dmy ? real(+m[3], +m[2], +m[1]) : real(+m[3], +m[1], +m[2]);
+    if (/[a-z]{3}/i.test(s) && /\d{4}/.test(s)) { const t = new Date(s); if (!isNaN(t)) return real(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+    return null;
+  }
+  const degrees = v => { let t = parseFloat(String(v == null ? '' : v).replace(',', '.')); if (!isFinite(t)) return null; if (t > 90 && t < 108) t = (t - 32) / 1.8; return t >= 35 && t <= 41 ? Math.round(t * 100) / 100 : null; };
+  const RANK = { none: 0, spot: 1, period: 2 };
+  function put(days, iso, o) { if (!iso) return; const d = days[iso] = days[iso] || {}; if (o.b && (!d.b || RANK[o.b] > RANK[d.b])) d.b = o.b; if (o.t != null && d.t == null) { d.t = o.t; if (o.x) d.x = true; } if (o.m != null) d.m = Math.max(d.m == null ? -1 : d.m, o.m); }
+  const bleed = (v, zeroIsSpot) => { const s = String(v == null ? '' : v).toLowerCase().trim(); if (!s) return null; if (/^\d+(\.\d+)?$/.test(s)) return +s === 0 ? (zeroIsSpot ? 'spot' : 'none') : 'period'; if (/^(no|none|false|n|-|not|no flow)$/.test(s) || /no bleeding|none$/.test(s)) return 'none'; return /spot/.test(s) ? 'spot' : 'period'; };
+  function rows(text) { // CSV with quotes; comma, semicolon or tab
+    const head = text.slice(0, 3000).split(/\r?\n/)[0], sep = [',', ';', '\t'].sort((a, b) => head.split(b).length - head.split(a).length)[0], out = []; let r = [], c = '', q = false;
+    for (let i = 0; i < text.length; i++) { const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true; else if (ch === sep) { r.push(c); c = ''; } else if (ch === '\n') { r.push(c.replace(/\r$/, '')); if (r.some(x => x)) out.push(r); r = []; c = ''; } else c += ch; }
+    r.push(c.replace(/\r$/, '')); if (r.some(x => x)) out.push(r); return out;
+  }
+  function csv(text, opt) {
+    const R = rows(text); if (R.length < 2) return null; const H = R[0].map(h => h.toLowerCase().trim()), col = (...re) => { for (const x of re) { const i = H.findIndex(h => x.test(h)); if (i >= 0) return i; } return -1; };
+    const D = col(/^date$/, /date/, /^day$/), T = col(/^temperature\.value$/, /^temperature$/, /^(bbt|temp)$/, /basal|bbt/, /^temp(?!.*(exclude|time|note))/), B = col(/^bleeding\.value$/, /^(menstruation|period|bleeding|flow|menses)$/, /menstru|menses|bleed|period|flow/), Q = col(/^menstruation quantity$/), M = col(/^mucus\.value$/, /mucus|cervical fluid|fluid|discharge/), X = col(/^temperature\.exclude$/, /^data flag$/, /exclude|discard/), BX = col(/^bleeding\.exclude$/);
+    if (D < 0 || (T < 0 && B < 0 && M < 0)) return null;
+    const drip = H.includes('bleeding.value'), nc = H.includes('data flag') || Q >= 0, days = {}; let a = false, b = false, slash = false;
+    for (const r of R.slice(1)) { const m = String(r[D]).trim().match(/^(\d{1,2})[-/](\d{1,2})[-/]\d{4}/); if (m) { slash = true; if (+m[1] > 12) a = true; if (+m[2] > 12) b = true; } }
+    const dmy = a ? true : b ? false : opt.dmy !== false;
+    for (const r of R.slice(1)) { const iso = date(r[D], dmy); if (!iso) continue; const o = {};
+      if (T >= 0) { const t = degrees(r[T]); if (t != null) { o.t = t; if (X >= 0 && /true|deviat|^1$|yes/i.test(r[X] || '')) o.x = true; } }
+      if (B >= 0) { let v = bleed(r[B], drip); if (Q >= 0 && r[Q] && v !== 'spot') v = 'period'; if (v === 'period' && BX >= 0 && /true/i.test(r[BX] || '')) v = 'spot'; if (v && v !== 'none') o.b = v; }
+      if (M >= 0 && String(r[M]).trim() !== '') { if (drip) { const v = parseInt(r[M], 10); if (v >= 0 && v <= 4) o.m = [0, 0, 1, 2, 3][v]; } else { const v = mucus(r[M]); if (v != null) o.m = v; } }
+      if (Object.keys(o).length) put(days, iso, o); }
+    return { source: drip ? 'drip' : nc ? 'Natural Cycles' : 'a spreadsheet (CSV)', days, ambiguous: slash && !a && !b, dmy };
+  }
+  const inner = v => v && typeof v === 'object' ? (Array.isArray(v) ? v.map(inner).join(' ') : v.option != null ? inner(v.option) : v.value != null ? inner(v.value) : JSON.stringify(v)) : v;
+  const num = v => { if (v && typeof v === 'object') { for (const k of ['celsius', 'temperature', 'value', 'fahrenheit', 'bbt']) if (v[k] != null) { const t = num(v[k]); if (t != null) return t; } return null; } return degrees(v); };
+  function clue(list) {
+    const days = {}; for (const e of list) { if (!e || typeof e !== 'object') continue; const iso = date(e.date || e.day);
+      if (e.type) { const k = String(e.type).toLowerCase(), v = inner(e.value);
+        if (/^period$|^bleeding$/.test(k)) put(days, iso, { b: /spot/i.test(v) ? 'spot' : 'period' }); else if (/spotting/.test(k)) put(days, iso, { b: 'spot' });
+        else if (/^bbt$|basal/.test(k)) { const t = num(e.value); if (t != null) put(days, iso, { t, x: !!(e.value && (e.value.excluded || e.value.questionable)) }); }
+        else if (/discharge|fluid|mucus/.test(k)) { const m = mucus(v); if (m != null) put(days, iso, { m }); } }
+      else { if (e.period) put(days, iso, { b: /spot/i.test(e.period) ? 'spot' : 'period' }); const t = num(e.bbt != null ? e.bbt : e.temperature); if (t != null) put(days, iso, { t }); const m = mucus(inner(e.fluid)); if (m != null) put(days, iso, { m }); } }
+    return days;
+  }
+  function flo(cycles) {
+    const days = {}; for (const c of cycles) { if (!c || typeof c !== 'object') continue; const k = Object.keys(c), a = date(c.period_start_date || c.start_date || c[k.find(x => /start/i.test(x))]), z = date(c.period_end_date); if (!a) continue;
+      const from = Date.parse(a); let len = z ? Math.round((Date.parse(z) - from) / 864e5) + 1 : c.period_length > 0 ? +c.period_length : 1; if (!(len >= 1 && len <= 14)) len = 1;
+      for (let i = 0; i < len; i++) put(days, new Date(from + i * 864e5).toISOString().slice(0, 10), { b: 'period' }); }
+    return days;
+  }
+  function json(text) {
+    let o; try { o = JSON.parse(text); } catch (e) { return null; }
+    const op = o && o.operationalData, cyc = op && op.cycles || (o && Array.isArray(o.cycles) && o.cycles);
+    if (Array.isArray(cyc)) return { source: 'Flo', days: flo(cyc) };
+    const l = Array.isArray(o) ? o : o && (Array.isArray(o.data) ? o.data : Array.isArray(o.measurements) ? o.measurements : null);
+    return l ? { source: 'Clue', days: clue(l) } : null;
+  }
+  // Apple Health's export.xml can be very large, so it is read in pieces.
+  function health() {
+    const days = {}; let buf = '', seen = false;
+    const at = (s, k) => { const m = s.match(new RegExp('\\b' + k + '="([^"]*)"')); return m ? m[1] : ''; };
+    const eat = s => { const k = at(s, 'type'), v = at(s, 'value'), iso = date(at(s, 'startDate'));
+      if (/MenstrualFlow$/.test(k)) { if (!/None$/.test(v)) put(days, iso, { b: 'period' }); } else if (/IntermenstrualBleeding$/.test(k)) put(days, iso, { b: 'spot' });
+      else if (/BasalBodyTemperature$/.test(k)) { const t = degrees(v); if (t != null) put(days, iso, { t }); } else if (/CervicalMucusQuality$/.test(k)) { const m = mucus(v); if (m != null) put(days, iso, { m }); } };
+    return { push(t) { if (/<HealthData/.test(t)) seen = true; buf += t; let i; const re = /<Record\b[^>]*>/g; let last = 0; while ((i = re.exec(buf))) { last = re.lastIndex; if (/MenstrualFlow|IntermenstrualBleeding|BasalBodyTemperature|CervicalMucusQuality/.test(i[0])) eat(i[0]); }
+      const open = buf.lastIndexOf('<'); buf = buf.slice(Math.max(last, open >= 0 ? open : buf.length)); }, done: () => ({ source: 'Apple Health', days, seen }) };
+  }
+  function finish(r, todayISO) {
+    if (!r) return null; const n = { periodDays: 0, temps: 0, mucus: 0, future: 0 };
+    for (const k in r.days) { if (k > todayISO) { delete r.days[k]; n.future++; continue; } const d = r.days[k]; if (d.b === 'period') n.periodDays++; if (d.t != null) n.temps++; if (d.m != null) n.mucus++; }
+    const ks = Object.keys(r.days).sort(); return { ...r, n, first: ks[0], last: ks[ks.length - 1], starts: starts(r.days) };
+  }
+  // A new cycle starts on a period day at least 10 days after the last start, with 2 or more days free of period bleeding before it.
+  function starts(days) { const p = Object.keys(days).filter(k => days[k].b === 'period').sort().map(k => Date.parse(k) / 864e5), out = []; let prev = -99, last = -99; for (const d of p) { if (d - last >= 10 && d - prev > 2) { out.push(d); last = d; } prev = d; } return out.map(d => new Date(d * 864e5).toISOString().slice(0, 10)); }
+  const parse = (text, todayISO, opt = {}) => { text = text.replace(/^\uFEFF/, ''); return finish(/^\s*[[{]/.test(text) ? json(text) : csv(text, opt), todayISO); };
+
+  // The person's own entries always win. Imported values are marked (it, im, ib) so they can teach the pattern but never turn a day green.
+  function merge(data, r) {
+    const N = s => Date.parse(s) / 864e5, had = data.starts.slice(); let added = 0;
+    for (const k in r.days) { const s = r.days[k], own = data.days[k], d = own ? { ...own } : { i: true };
+      if (s.t != null && d.t == null && !d.mt) { d.t = s.t; d.it = true; if (s.x) d.x = true; } if (s.m != null && d.m == null) { d.m = s.m; d.im = true; } if (s.b && d.b == null) { d.b = s.b; d.ib = true; }
+      data.days[k] = d; }
+    data.imp = data.imp || {}; for (const s of r.starts) if (!data.starts.some(x => Math.abs(N(x) - N(s)) < 10)) { data.starts.push(s); data.imp[s] = true; added++; }
+    data.starts.sort(); return { added, kept: had.length };
+  }
+  function unmerge(data) {
+    for (const k in data.days) { const d = data.days[k]; if (d.it) { delete d.t; delete d.it; delete d.x; delete d.ok; } if (d.im) { delete d.m; delete d.im; } if (d.ib) { delete d.b; delete d.ib; } delete d.i; if (!Object.keys(d).length) delete data.days[k]; }
+    const own = Object.keys(data.days), s = data.starts.slice().sort(); data.starts = s.filter((x, i) => !(data.imp || {})[x] || own.some(k => k >= x && (!s[i + 1] || k < s[i + 1]))); data.imp = {}; for (const k in data.atypical) if (!data.starts.includes(k)) delete data.atypical[k];
+  }
+
+  // Files: plain text, or a .zip as Natural Cycles, Clue and Apple Health send it.
+  async function each(stream, fn) { const rd = stream.pipeThrough(new TextDecoderStream()).getReader(); for (;;) { const { done, value } = await rd.read(); if (done) return; fn(value); } }
+  async function zip(file) {
+    const tail = file.size > 66000 ? file.slice(file.size - 66000) : file, b = new DataView(await tail.arrayBuffer()); let e = b.byteLength - 22; while (e >= 0 && b.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip');
+    const n = b.getUint16(e + 10, true), size = b.getUint32(e + 12, true), off = b.getUint32(e + 16, true), c = new DataView(await file.slice(off, off + size).arrayBuffer()), out = []; let p = 0;
+    for (let i = 0; i < n && c.getUint32(p, true) === 0x02014b50; i++) { const nl = c.getUint16(p + 28, true); out.push({ name: new TextDecoder().decode(new Uint8Array(c.buffer, p + 46, nl)), method: c.getUint16(p + 10, true), csize: c.getUint32(p + 20, true), size: c.getUint32(p + 24, true), at: c.getUint32(p + 42, true) }); p += 46 + nl + c.getUint16(p + 30, true) + c.getUint16(p + 32, true); }
+    const pick = [/daily entries[^/]*\.csv$/i, /measurements[^/]*\.json$/i, /(^|\/)export\.xml$/i, /cycle[^/]*\.(csv|json)$/i, /\.json$/i, /\.csv$/i].map(re => out.find(x => re.test(x.name) && !/__MACOSX/.test(x.name))).find(Boolean); if (!pick) throw Error('empty');
+    const h = new DataView(await file.slice(pick.at, pick.at + 30).arrayBuffer()), st = pick.at + 30 + h.getUint16(26, true) + h.getUint16(28, true), body = file.slice(st, st + pick.csize);
+    return { name: pick.name, size: pick.size, stream: pick.method === 0 ? body.stream() : body.stream().pipeThrough(new DecompressionStream('deflate-raw')) };
+  }
+  async function read(file) {
+    const isZip = new Uint8Array(await file.slice(0, 2).arrayBuffer()); let f = { name: file.name, size: file.size, stream: null }; if (isZip[0] === 80 && isZip[1] === 75) f = await zip(file); else f.stream = file.stream();
+    if (/\.xml$/i.test(f.name)) { const h = health(); await each(f.stream, t => h.push(t)); return { health: h.done() }; }
+    if (f.size > 4e7) throw Error('big'); const parts = []; await each(f.stream, t => parts.push(t)); return { text: parts.join('') };
+  }
+  return { parse, finish, health, merge, unmerge, read, date };
+})();
+if (typeof module !== "undefined") module.exports = I;
+
+</script>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = '2bee-v1';
+const blank = () => ({ v: 1, starts: [], days: {}, prior: false, atypical: {}, imp: {} });
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const realToday = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const fmt = (n, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Date(n * 864e5).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+const short = n => fmt(n, { weekday: 'short', day: 'numeric', month: 'short' });
+const one = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+// ---------- Saving: everything stays in this browser ----------
+function clean(o) { // accepts only well-formed data, from storage or from a pasted backup
+  if (!o || !Array.isArray(o.starts) || typeof o.days !== 'object' || !o.days) return null;
+  const iso = s => /^\d{4}-\d\d-\d\d$/.test(s) && E.toISO(E.toN(s)) === s, r = blank();
+  r.starts = [...new Set(o.starts.filter(iso))].sort(); r.prior = o.prior === true;
+  for (const k in o.atypical || {}) if (r.starts.includes(k) && o.atypical[k] === true) r.atypical[k] = true;
+  for (const k in o.imp || {}) if (r.starts.includes(k) && o.imp[k] === true) r.imp[k] = true;
+  for (const k in o.days) if (iso(k)) { const l = o.days[k] || {}, x = {};
+    if ([0, 1, 2, 3].includes(l.m)) x.m = l.m; if (typeof l.t === 'number' && l.t >= 34 && l.t <= 42) x.t = l.t;
+    if (l.x === true) x.x = true; if (l.mt === true) x.mt = true; if (l.ok === true) x.ok = true; for (const q of ['i', 'it', 'im', 'ib']) if (l[q] === true) x[q] = true; if (['none', 'spot', 'period'].includes(l.b)) x.b = l.b; if (Object.keys(x).length) r.days[k] = x; }
+  return r.starts.length || Object.keys(r.days).length ? r : null;
+}
+let canSave = true, mine = blank();
+function load() { try { mine = clean(JSON.parse(localStorage.getItem(KEY))) || blank(); } catch (e) { mine = blank(); } }
+function save() { if (S.sample) return; try { const s = JSON.stringify(mine); localStorage.setItem(KEY, s); canSave = localStorage.getItem(KEY) === s; } catch (e) { canSave = false; } }
+
+// ---------- State ----------
+const S = { view: 'home', sel: null, step: 'm', sample: null, bees: 0, pop: 0, err: '', ask: false, del: false, bk: false, msg: '', edit: false };
+const SAMPLE = [[0, 36.31, 'period'], [0, 36.35, 'period'], [0, 36.28, 'period'], [0, 36.33, 'period'], [0, 36.30], [0, 36.34], [0, 36.29], [0, 36.30], [1, 36.34], [2, 36.28], [3, 36.32], [3, 36.31], [3, 36.30], [3, 36.33], [0, 36.58], [0, 36.62], [0, 36.66], [0, 36.64], [0, 36.68], [0, 36.65], [0, 36.67], [0, 36.70], [0, 36.66], [0, 36.69], [0, 36.65], [0, 36.67], [0, 36.62], [0, 36.58]];
+// The same cycle with one of each exception: a doubtful reading, a missed temperature, a missed mucus entry and a third high reading that is too low.
+const SAMPLE_X = SAMPLE.map((r, i) => i === 8 ? [r[0], 36.52, r[2], true] : i === 11 ? [r[0], null] : i === 15 ? [null, r[1]] : i === 16 ? [r[0], 36.46] : r);
+const row = r => { const l = { b: r[2] || 'none' }; if (r[0] != null) l.m = r[0]; if (r[1] != null) l.t = r[1]; if (r[3]) l.x = true; return l; };
+function sampleData(day, ex) { const st = realToday() - 27, d = blank(); d.starts = [E.toISO(st)]; d.prior = true;
+  (ex ? SAMPLE_X : SAMPLE).slice(0, day).forEach((r, i) => d.days[E.toISO(st + i)] = row(r));
+  if (ex === 2) for (const k of [28, 56]) { const q = E.toISO(st - k); d.starts.push(q); d.atypical[q] = true; } return d; }
+const data = () => S.sample ? S.sample.data : mine;
+const today = () => S.sample ? realToday() - 27 + S.sample.day - 1 : realToday();
+const mode = () => S.view === 'fertility' ? 'f' : 'c';
+const log = n => data().days[E.toISO(n)] || {};
+function put(n, o) { const k = E.toISO(n), l = { ...log(n), ...o }; delete l.i; if ('t' in o) delete l.it; if ('m' in o) delete l.im; if ('b' in o) delete l.ib; for (const q in l) if (l[q] == null || l[q] === false) delete l[q]; data().days[k] = l; save(); }
+
+// ---------- Pictures ----------
+const ICON = { stop: '<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M14 3h16l11 11v16L30 41H14L3 30V14Z" fill="#b3261e" stroke="#fff" stroke-width="3"/><path d="M12 22h20" stroke="#fff" stroke-width="7"/></svg>',
+  ok: '<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#176038" stroke="#fff" stroke-width="3"/><path d="M12 23l7 7 13-15" fill="none" stroke="#fff" stroke-width="6"/></svg>',
+  eve: '<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#111" stroke="#fff" stroke-width="3"/><path d="M27 11a12 12 0 1 0 6 18 13 13 0 0 1-6-18Z" fill="#ffc400"/></svg>',
+  ask: '<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#111" stroke-width="4"/><path d="M22 12v20M12 22h20" stroke="#111" stroke-width="6"/></svg>' };
+const sm = { rb: '<svg class="rbd" aria-hidden="true"><use href="#beered"/></svg>', r: '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M7 1h8l6 6v8l-6 6H7l-6-6V7Z" fill="#fff"/><path d="M6 11h10" stroke="#b3261e" stroke-width="4"/></svg>', g: '<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#176038"/><path d="M6 11l4 4 7-8" fill="none" stroke="#fff" stroke-width="3"/></svg>', b: '<svg aria-hidden="true"><use href="#bee"/></svg>' };
+// A thumb and finger held apart: what is between them is the picture.
+const finger = '<g fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"><path d="M-10 -10H72C96 -8 112 6 112 23S96 46 76 46C46 47 20 44 -10 46Z"/><path d="M-10 158H72C96 156 112 142 112 125S96 102 76 102C46 101 20 104 -10 102Z"/></g><g fill="none" stroke="#111" stroke-width="3"><path d="M92 8C101 12 104 20 103 30"/><path d="M92 140C101 136 104 128 103 118"/></g>';
+const PIC = [
+  `<svg viewBox="0 0 222 148" aria-hidden="true">${finger}<g stroke="#111" stroke-width="5" fill="none"><path d="M168 50c-15 18-20 25-20 35a20 20 0 0 0 40 0c0-10-5-17-20-35Z" fill="#fff"/><path d="M142 110L196 44"/></g></svg>`,
+  `<svg viewBox="0 0 222 148" aria-hidden="true">${finger}<path d="M168 50c-15 18-20 25-20 35a20 20 0 0 0 40 0c0-10-5-17-20-35Z" fill="#ffe79a" stroke="#111" stroke-width="5"/><path d="M158 88a10 10 0 0 0 9 9" fill="none" stroke="#111" stroke-width="3"/></svg>`,
+  `<svg viewBox="0 0 222 148" aria-hidden="true">${finger}<path d="M62 38C76 30 102 32 108 40C116 52 98 60 100 74C102 88 116 96 107 108C98 116 74 116 62 108C54 98 72 88 70 74C68 60 54 50 62 38Z" fill="#ffe9a8" stroke="#111" stroke-width="5"/><g fill="#fff" stroke="#111" stroke-width="2.5"><circle cx="84" cy="52" r="6"/><circle cx="90" cy="76" r="5"/><circle cx="80" cy="96" r="6"/></g><g fill="#ffe9a8" stroke="#111" stroke-width="5"><path d="M150 66c10-14 34-12 40 2s-4 26-20 26-28-14-20-28Z"/></g></svg>`,
+  `<svg viewBox="0 0 222 148" aria-hidden="true">${finger}<path d="M70 42C84 36 102 36 108 42C100 54 95 62 95 74S100 94 108 106C102 112 84 112 70 106C80 94 84 86 84 74S80 54 70 42Z" fill="#ffc400" fill-opacity=".45" stroke="#111" stroke-width="4"/><path d="M90 50V98" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M168 34V114M154 48L168 32L182 48M154 100L168 116L182 100"/></g></svg>`];
+const MU = [['Dry', 'Nothing seen or felt'], ['Moist', 'Feels damp, nothing to see'], ['Sticky or creamy', 'Cloudy, white or thick'], ['Clear and stretchy', 'Slippery, or feels wet']];
+
+// ---------- What the answer says ----------
+function info(n) {
+  const c = E.cycle(data(), n); if (!c) return null;
+  const f = mode() === 'f', a = f ? E.conceive(c.L, c.D) : E.avoid(c.L, c.D, E.prior(data(), n), c.atypical, E.pattern(data(), c.start)), x = E.exceptions(c.L, c.D), many = E.atypicalCount(data(), today()), t = a.t, m = a.m, l = c.L[c.D] || {}, N = [];
+  const mLeft = 3 - m.n, tLeft = 3 - t.n, day = n === today() ? 'today' : 'this day';
+  // the plain-language "what counts next" lines
+  const tempLine = () => { if (t.valid < 6) return `Take your temperature on waking. The tool needs 6 readings before it can spot a rise; you have ${t.valid}.`;
+    const c2 = t.cover.toFixed(2); if (t.low3) return `Your third higher reading was under ${(t.cover + .2).toFixed(2)} °C, so the temperature check can't finish yet. A teacher can show you the exception rules.`;
+    return t.done ? 'Temperature check done.' : t.n === 2 ? `Temperature: 1 more reading, at ${(t.cover + .2).toFixed(2)} °C or higher.` : `Temperature: ${tLeft} more readings in a row above ${c2} °C, the third at ${(t.cover + .2).toFixed(2)} °C or higher.`; };
+  const mucLine = () => m.n >= 3 ? 'Mucus check done.' : m.gap && m.peak ? `A day without a mucus entry restarts the count: ${one(mLeft, 'more day')} of drier mucus.` : m.n > 0 ? `Mucus: ${one(mLeft, 'more day')} without fertile mucus returning.` : m.peak ? 'Mucus: 3 days in a row drier than your most fertile day.' : 'Watch for the first mucus: check whenever you use the toilet.';
+  const early = () => m.n > 0 && !t.low3 && t.valid >= 6 ? `Earliest green: the evening of ${short(n + Math.max(1, mLeft, tLeft))}, if nothing changes.` : null;
+  let r;
+  if (!f) {
+    const R = (h, p) => ({ cls: 'red', ic: 'stop', h, p }), G = (h, p) => ({ cls: 'green', ic: 'ok', h, p });
+    if (a.why === 'todo') { r = { cls: 'todo', ic: 'ask', h: `Add ${n === today() ? 'today’s' : 'this day’s'} mucus`, p: l.im ? 'This mucus entry was imported. Log it yourself for it to count here. Until then, treat the day as fertile.' : l.i ? 'Imported days have no mucus entry here, so treat the day as fertile.' : 'Until you do, treat the day as fertile.' }; N.push('Choose the mucus picture that matches the most fertile type you noticed.'); }
+    else if (a.why === 'newcycle') { r = R('Red: check your entries', `You logged a period on day ${a.pd}. That usually means a new cycle has started.`); N.push('If it was your period, start a new cycle on that day. If not, change the bleeding entry.', 'Treat the day as fertile until this is sorted out.'); }
+    else if (a.why === 'check') { r = R('Red: check your entries', 'Clear, stretchy mucus doesn’t fit with a closed fertile window.'); N.push('Check today’s mucus entry and your temperatures.', 'If they are right, treat the day as fertile and ask your teacher.'); }
+    else if (a.why === 'long') { r = R('Red: this cycle is over 60 days', 'The rules here don’t cover cycles this long.'); N.push('If your period came, enter its first day below.', 'If it didn’t, take a pregnancy test and talk to a clinician.'); }
+    else if (a.why === 'atypical') { r = R('Red: atypical cycle', 'The standard rules don’t fit this cycle, so no day counts as infertile.'); N.push('Avoid sex or use a barrier every day until your next period starts.', 'Keep logging: a teacher can read the full chart with you.', 'If a period is late, take a pregnancy test.'); }
+    else if (a.s === 'split') { r = { cls: 'split', ic: 'eve', h: 'Red now, green from this evening', p: 'Both checks finished today. The fertile window closes this evening.' }; N.push('Until evening, avoid sex or use a barrier.', 'From this evening you are infertile by the rules until your next period starts.'); }
+    else if (a.why === 'closed') { r = G('Green: infertile', `Both checks agreed on day ${a.close}. You are infertile by the rules until your next period starts.`); N.push('Keep logging if you like: it helps you learn your pattern.', 'On the first day of your next period, start a new cycle.');
+      if (t.highs.length && c.D - t.first + 1 >= 18) N.push('Your temperature has been up for 18 days or more: take a pregnancy test.'); }
+    else if (a.why === 'early') { r = G('Green: early infertile day', `Days 1 to ${a.limit} count as infertile while there is no mucus.`); N.push('Check mucus several times today: any at all turns the day red.', `From day ${a.limit + 1}, every day is red until both checks finish.`); }
+    else { const w = { earlynew: 'Days 1 to 5 can only be green if your last cycle had a confirmed temperature rise.', earlyshort: a.limit ? `Your earliest temperature rise was on day ${a.earliest}, so only days 1 to ${a.limit} can be green.` : `Your earliest temperature rise was on day ${a.earliest}, so no early day can be green.`, earlygap: 'A day without a mucus entry can’t count as infertile.', mucus: 'You have mucus, so the fertile window is open.', open: 'The fertile window stays open until both checks finish.', counting: 'The fertile window stays open until both checks finish.' };
+      r = R('Red: treat as fertile', w[a.why]); N.push('Avoid sex or use a barrier.'); if (l.x) N.push('This temperature may be off, so it doesn’t count.'); N.push(mucLine(), tempLine()); if (early()) N.push(early()); }
+  } else {
+    const B = (h, p, ...x) => { N.push(...x); return { cls: a.bees === 5 ? 'peak' : 'plain', h, p }; };
+    const w = a.why;
+    r = w === 'todo' ? { cls: 'todo', ic: 'ask', h: `Add ${n === today() ? 'today’s' : 'this day’s'} mucus`, p: 'The bees light up as you get more fertile.' }
+      : w === 'newcycle' ? B('Check your entries', `You logged a period on day ${a.pd}. That usually means a new cycle has started.`, 'If it was your period, start a new cycle on that day. If not, change the bleeding entry.')
+      : w === 'long' ? B('This cycle is over 60 days', 'The guide doesn’t cover cycles this long.', 'Take a pregnancy test and talk to a clinician.')
+      : w === 'check' ? B('Clear mucus again: check your entries', 'Your temperature suggested ovulation had passed, but clear mucus is a fertile sign.', 'If the entries are right, trying today keeps your chances open.')
+      : w === 'peak' ? B('Peak fertility: try today', 'Clear, stretchy or slippery mucus is the most fertile sign.', 'Have sex today, then every day or every other day while it lasts.', 'Tomorrow, check your mucus again.')
+      : w === 'after' ? B('Still fertile: try today', 'The egg may still be there for a day or two after your most fertile mucus dries up.', 'Have sex today.', 'Keep taking your temperature: a rise confirms ovulation.')
+      : w === 'sticky' ? B('Fertile window opening', 'Sticky, creamy or cloudy mucus means your fertile days are starting.', 'Have sex every day or two from now.', 'Watch for it turning clear and stretchy.')
+      : w === 'moist' ? B('Possibly starting', 'A moist feeling can be the first sign.', 'Have sex every 2 to 3 days: sperm can live up to 5 days in fertile mucus.', 'Check your mucus again tomorrow.')
+      : w === 'dry' ? B('Not likely fertile yet', 'No mucus so far.', 'Check your mucus again tomorrow.', 'Sex every 2 to 3 days means sperm are already waiting.')
+      : w === 'period' ? B('Period: low chance today', 'With short cycles, mucus can appear soon after bleeding.', 'Start watching for mucus as bleeding ends.')
+      : w === 'likelypassed' ? B('Ovulation has probably passed', 'Your most fertile mucus dried up 3 or more days ago.', t.done ? 'Temperature check done.' : 'Keep taking your temperature: three higher readings confirm ovulation.')
+      : B('Ovulation has passed', 'Your temperature stayed up and your mucus dried up.', c.D - t.first + 1 >= 18 ? 'Your temperature has been up for 18 days or more: take a pregnancy test.' : `If your temperature stays up until ${short(c.start + t.first + 16)}, or your period is late, take a pregnancy test.`, 'If your period comes, start a new cycle.');
+    if (w === 'todo') N.push('Choose the mucus picture that matches the most fertile type you noticed.');
+  }
+  const warn = (x.any || x.asking) && !c.atypical;
+  if (warn && !f && (a.s === 'green' && a.why === 'closed' || a.s === 'split')) { r.h = a.s === 'split' ? 'Red now, green this evening, with a warning' : 'Green, with a warning'; N.unshift(x.any ? 'This looks like an atypical cycle. Keep using a barrier, or use the atypical cycle setting below.' : 'Answer the temperature question below. Until then, keep using a barrier.'); }
+  return { ...r, next: N, a, c, l, f, x, warn, many };
+}
+
+// ---------- Drawing ----------
+const beeRow = (k, prev) => `<div class="bees" role="img" aria-label="Fertility: ${k} out of 5 bees">${[1, 2, 3, 4, 5].map(i => `<svg class="${i <= k ? 'on' : ''}${i <= k && i > prev ? ' new' : ''}" style="animation-delay:${Math.max(0, i - prev - 1) * .22}s" aria-hidden="true"><use href="#bee"/></svg>`).join('')}</div><div class="lh"><span>Low</span><span>Peak</span></div>`;
+const chk = (h, k, cls, s) => `<div><b><span>${h}</span><span>${k} of 3</span></b><div class="bar ${cls}">${[1, 2, 3].map(i => `<i class="${i <= k ? 'on' : ''}"></i>`).join('')}</div><small>${s}</small></div>`;
+function answer(o) {
+  const a = o.a, prev = S.bees; S.bees = o.f ? a.bees : 0;
+  return `<section class="ans ${o.cls}" id="ans" aria-label="Answer"><h2 class="h">${o.ic ? ICON[o.ic] : ''}<span>${o.h}</span>${o.cls === 'red' ? '<svg class="rbig" aria-hidden="true"><use href="#beered"/></svg>' : ''}</h2><p>${o.p}</p>${o.f ? beeRow(a.bees, prev) : ''}
+  <div class="next"><h3>What to do next</h3><ul>${o.next.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  ${a.s === 'green' && a.why === 'early' ? '' : `<div class="chks">${chk('Mucus', a.close ? 3 : a.m.n, '', 'days since your most fertile mucus')}${chk('Temp', a.close ? 3 : a.t.n, 't', a.t.cover != null ? `higher readings. Cover line ${a.t.cover.toFixed(2)} °C` : `higher readings. ${a.t.valid} of 6 base readings so far`)}</div>`}${S.sample ? '' : `<button class="cnt" data-act="need">Your pattern: ${Math.min(12, E.pattern(data(), today()).count)} of 12 cycles</button>`}</section>`;
+}
+const WARN = '<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4L42 40H2Z" fill="#ffc400" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M22 16v11M22 31v4" stroke="#111" stroke-width="5"/></svg>';
+// Asked before anything about temperature is called atypical.
+function askBox(o) {
+  const q = o.x.ask, L = o.c.L; if (!o.x.asking || o.c.atypical) return '';
+  const item = (t, k, days, yes, no) => `<div class="ask1"><p>${t}</p><div class="row"><button class="pri" data-missed="${days.join()}">${yes}</button><button data-${k}="${days.join()}">${no}</button></div></div>`;
+  return `<section class="exc askb" id="ask" tabindex="-1" aria-label="Did you miss a temperature?"><h2 class="h">${ICON.ask}<span>Did you miss a temperature?</span></h2>
+  ${q.temp.length ? item(`There is <b>no temperature on ${dl(q.temp)}</b>.`, 'enter', q.temp, 'Yes, log as missed', 'No, I have the reading') : ''}
+  ${q.off.map(d => item(`You marked <b>day ${d}</b> (${L[d].t.toFixed(2)} °C) as a reading that may be off.`, 'keep', [d], 'Log it as missed', 'No, something was different')).join('')}
+  ${q.pattern ? item(`<b>Day ${q.patternDay}</b> (${L[q.patternDay].t.toFixed(2)} °C) is ${q.pattern === 'third' ? 'low for the third day of a rise' : 'a drop in the middle of a rise'}. Was it taken late, or after a bad night?`, 'keep', [q.patternDay], 'Yes, log it as missed', 'No, the reading is right') : ''}
+  <p class="sm">A missed temperature never counts toward the 3 higher readings, but it doesn’t make your cycle atypical.</p><div class="row"><button data-act="atyp">It’s something else: use atypical cycle</button></div></section>`;
+}
+const dl = a => a.length > 4 ? a.length + ' days' : list(a);
+function exceptionBox(o) {
+  const x = o.x, at = o.c.atypical; if (!x.any && !at) return '';
+  const it = [];
+  if (x.mucus.length) it.push([`No mucus entry on ${dl(x.mucus)}`, 'An unlogged day could have been fertile. After your most fertile mucus, a missed entry starts the 3-day count again.']);
+  if (x.off.length) it.push([`Doubtful temperature on ${dl(x.off)}`, 'A reading affected by fever, alcohol, bad sleep or a late time is left out of the count.']);
+  if (x.pattern) it.push([x.pattern === 'third' ? 'Third higher temperature is too low' : 'A temperature dropped back during the rise', 'Sensiplan has special exception rules for this pattern. This tool doesn’t apply them, so the day stays red. A teacher can check it.']);
+  return `<section class="exc" id="exc" tabindex="-1" aria-label="Exceptions in this cycle"><h2 class="h">${WARN}<span>${at ? 'Atypical cycle is on' : 'This looks like an atypical cycle'}</span></h2>${it.length ? `<p><b>${it.length === 1 ? '1 exception' : it.length + ' exceptions'} to the standard rules:</b></p>` : ''}
+  ${it.length ? `<ul>${it.map(i => `<li><b>${i[0]}.</b> ${i[1]}</li>`).join('')}</ul>` : ''}
+  <p>${at ? (o.f ? 'Bees still follow your mucus, but ovulation can’t be confirmed the usual way. ' : 'Every day in this cycle shows red. ') + 'The setting ends when you start a new cycle.' : `<b>We advise using the atypical cycle setting.</b> ${o.f ? 'Your mucus is still the best guide to today, but don’t rely on the temperature check to confirm ovulation.' : 'Every day will show as red until your next period, so no green day rests on incomplete signs.'}`}</p>
+  <div class="row"><button class="${at ? '' : 'pri'}" data-act="atyp">${at ? 'Turn off atypical cycle' : 'Use atypical cycle'}</button></div></section>`;
+}
+function providerBox(o) {
+  return o.many < 3 ? '' : `<section class="exc prov" id="prov" aria-label="Please visit your provider"><h2 class="h"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#b3261e" stroke="#fff" stroke-width="3"/><path d="M22 11v22M11 22h22" stroke="#fff" stroke-width="7"/></svg><span>Please visit your provider</span></h2><p>You have logged <b>${o.many} atypical cycles</b>. Please make an appointment with your midwife, doctor or nurse practitioner, and show them your calendar and temperature curve.</p><p>It may be as simple as missed entries, but a pattern like this is worth checking. ${o.f ? 'They can help you find your fertile days.' : 'Until then, use a barrier or another method every day.'}</p></section>`;
+}
+function question(n, l) {
+  const st = S.step, T = [['m', 'Mucus', l.m != null], ['t', 'Temp', l.t != null || l.mt], ['b', 'Bleeding', l.b != null]];
+  let q = '';
+  if (st === 'm') q = `<h2 class="qh" tabindex="-1" id="qf">What is your mucus like?</h2><p class="qs">Pick the most fertile type you saw or felt during the day.</p><div class="pics">${MU.map((x, i) => `<button data-m="${i}" aria-pressed="${l.m === i}">${PIC[i]}${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`;
+  if (st === 't') q = `<h2 class="qh" tabindex="-1" id="qf">Your waking temperature?</h2><p class="qs">Before getting up, to two decimals if you can. The tool finds the cover line and counts for you.</p><div class="trow"><input type="text" id="tt" inputmode="decimal" autocomplete="off" placeholder="e.g. 36.55" aria-label="Waking temperature in degrees Celsius" aria-describedby="te" value="${l.t != null ? l.t.toFixed(2) : ''}"><span>°C</span></div><p class="err" id="te" role="alert">${esc(S.err)}</p><label class="ck"><input type="checkbox" id="tx" ${l.x ? 'checked' : ''}> It may be off: fever, alcohol, bad sleep or a late reading. Don’t count it.</label><div class="row"><button class="pri" data-act="temp">Save temperature</button><button data-act="skipt">I missed it</button></div>`;
+  if (st === 'b') q = `<h2 class="qh" tabindex="-1" id="qf">Any bleeding?</h2><p class="qs">A period on a later day usually means a new cycle.</p><div class="tri">${[['none', 'None'], ['spot', 'Spotting'], ['period', 'Period']].map(x => `<button data-b="${x[0]}" aria-pressed="${l.b === x[0]}">${x[1]}</button>`).join('')}</div>`;
+  if (st === 'done') q = `<h2 class="qh" tabindex="-1" id="qf">${n === today() ? 'Today is logged' : 'This day is logged'}</h2><p class="qs">${[l.m != null ? MU[l.m][0] : 'No mucus entry', l.t != null ? l.t.toFixed(2) + ' °C' + (l.mt ? ' (logged as missed)' : l.x ? ' (not counted)' : '') : l.mt ? 'Temperature missed' : 'No temperature', { none: 'No bleeding', spot: 'Spotting', period: 'Period' }[l.b] || 'Bleeding not entered'].join(' · ')}</p><p>Tap a step above to change it.${n === today() && !S.sample ? ' Come back tomorrow morning.' : ''}</p>`;
+  return `<div class="steps" role="group" aria-label="Today’s signs">${T.map(x => `<button data-step="${x[0]}" ${st === x[0] ? 'aria-current="step"' : ''}>${x[2] ? '✓ ' : ''}${x[1]}</button>`).join('')}</div>${q}`;
+}
+function calendar(c, sel) {
+  const T = today(), end = Math.min(c.end, Infinity), last = Math.max(28, Math.min(T, end) - c.start + 1 + (end === Infinity ? 3 : 0)), n = end === Infinity ? last : end - c.start + 1;
+  const xs = E.exceptions(c.L, Math.min(T, end) - c.start + 1), bad = new Set([...xs.mucus, ...xs.off, ...xs.ask.temp, ...xs.ask.off, xs.patternDay, xs.ask.patternDay]), f = mode() === 'f', pr = E.prior(data(), c.start), pat = E.pattern(data(), c.start), lead = (new Date(c.start * 864e5).getUTCDay() + 6) % 7;
+  let h = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div style="text-align:center;font-size:13px;font-weight:700">${x}</div>`).join('') + (lead ? `<div style="grid-column:span ${lead}"></div>` : '');
+  for (let d = 1; d <= Math.min(n, 100); d++) {
+    const N = c.start + d - 1, l = c.L[d] || {}, fut = N > T; let cls = 'fut', ic = '', say = 'not yet';
+    if (!fut) { const L = c.L.slice(0, d + 1);
+      if (f) { const a = E.conceive(L, d); cls = a.why === 'todo' ? '' : 'b' + a.bees; ic = a.bees ? sm.b : ''; say = a.why === 'todo' ? 'no entry' : a.bees + ' of 5 bees'; ic = a.bees ? `<span style="display:flex;align-items:center;font-weight:700">${sm.b}${a.bees}</span>` : ''; }
+      else { const a = E.avoid(L, d, pr, c.atypical, pat); if (a.s === 'todo' && N < T) a.s = 'red'; cls = { red: 'r', green: 'g', split: 's', todo: '' }[a.s]; ic = { red: sm.rb, green: sm.g, split: sm.rb, todo: '' }[a.s]; say = { red: 'red', green: 'green', split: 'red, green from evening', todo: 'no entry, treat as fertile' }[a.s]; } }
+    h += `<button data-day="${N}" class="${cls}${N === sel ? ' sel' : ''}${N === S.pop ? ' pop' : ''}" ${fut ? 'disabled' : ''} ${N === sel ? 'aria-current="date"' : ''} aria-label="Day ${d}, ${short(N)}, ${say}${l.m != null ? ', mucus ' + MU[l.m][0] : ''}${l.mt ? ', temperature missed' : l.t != null ? ', ' + l.t.toFixed(2) + ' degrees' : ''}${bad.has(d) ? ', exception' : ''}"><span class="n">${d}${bad.has(d) ? '<b class="fl" aria-hidden="true">!</b>' : ''}</span>${ic}<i class="${l.m != null ? 'm' + l.m : fut ? '' : 'none'}"></i><span class="t">${l.mt ? 'miss' : l.t != null ? (l.x ? '(' + l.t.toFixed(1) + ')' : l.t.toFixed(2)) : ''}</span></button>`;
+  }
+  return h;
+}
+function curve() {
+  const el = $('cv'); if (!el) return; const c = E.cycle(data(), S.sel); if (!c) return;
+  const W = el.clientWidth || 340, H = 300, n = Math.max(28, Math.min(today(), c.end) - c.start + 1), D = Math.min(today(), c.end) - c.start + 1;
+  const all = []; for (let d = 1; d <= D; d++) if (c.L[d] && c.L[d].t != null) all.push([d, c.L[d].t, c.L[d].x]);
+  const ts = all.map(p => p[1]), lo = Math.min(36.1, ...ts) - .05, hi = Math.max(36.9, ...ts) + .05, X = d => 40 + (d - .5) * (W - 48) / n, Y = t => 14 + (hi - t) / (hi - lo) * 210;
+  const step = hi - lo > 1.6 ? .5 : .2; let s = '';
+  for (let t = Math.ceil(lo / step - 1e-9) * step; t <= hi; t += step) s += `<line x1="38" x2="${W - 6}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="34" y="${Y(t) + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${t.toFixed(1)}°</text>`;
+  const sd = S.sel - c.start + 1; s = `<rect x="${X(sd) - (W - 48) / n / 2}" y="6" width="${(W - 48) / n}" height="288" fill="var(--yel)" opacity=".4"/>` + s;
+  const t = E.temp(c.L, D), cl = E.closeDay(c.L, D), tt = cl ? E.temp(c.L, cl) : t;
+  if (tt.first) s += `<line x1="${X(Math.max(1, tt.first - 6))}" x2="${X(Math.min(n, tt.first + 3))}" y1="${Y(tt.cover)}" y2="${Y(tt.cover)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/><text x="${X(Math.max(1, tt.first - 6))}" y="${Y(tt.cover) - 6}" font-size="12" fill="var(--ink)" font-weight="700">cover line</text>`;
+  const v = all.filter(p => !p[2]); s += `<polyline points="${v.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  const H3 = tt.done ? tt.highs.slice(0, 3) : tt.highs.slice(0, 2);
+  all.forEach(p => { const h = H3.includes(p[0]); s += p[2] ? `<text x="${X(p[0])}" y="${Y(p[1]) + 5}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--red)">×</text>` : `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${h ? 5.5 : 3.5}" fill="${h ? 'var(--bg)' : 'var(--ink)'}" stroke="var(--ink)" stroke-width="${h ? 3 : 0}"/>`; });
+  const mc = ['#c9c5ba', '#fff0b8', '#ffd95c', '#ffc400'], r = Math.min(8, (W - 48) / n * .42);
+  for (let d = 1; d <= D; d++) { const q = (c.L[d] || {}).m; if (q != null) s += `<circle cx="${X(d)}" cy="252" r="${r}" fill="${mc[q]}" stroke="${q ? 'light-dark(#111,#fff)' : 'none'}" stroke-width="${q === 3 ? 2 : 1}"/>`; }
+  for (let d = 1; d <= n; d += n > 40 ? 5 : W < 420 ? 3 : 2) s += `<text x="${X(d)}" y="286" text-anchor="middle" font-size="12" fill="var(--mut)">${d}</text>`;
+  if (!all.length) s += `<text x="${W / 2}" y="120" text-anchor="middle" font-size="15" fill="var(--mut)">Your temperature curve appears here</text>`;
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = s;
+}
+const TIPS = { f: ['Making the most of your fertile days', [['Time sex to the mucus', 'Pregnancy is most likely from sex in the days of clear, stretchy or slippery mucus and the day after it dries up. Sperm can live up to 5 days in fertile mucus, waiting for the egg.'], ['Every 1–2 days is enough', 'Once mucus appears, sex every day or every other day covers the whole window. There is no need to wait for the temperature rise: by then the egg has usually gone.'], ['Temperature confirms, mucus predicts', 'A rise of about 0.3 °C after ovulation confirms it happened. Use it to learn your pattern over a few cycles, not to time sex in this one.'], ['Help your chances', 'Take 400 micrograms of folic acid a day from before you conceive. Skip lubricants that can harm sperm, or choose one labelled fertility-friendly.'], ['When to test', 'If your temperature stays high for 18 days or more after the rise, or your period is late, take a pregnancy test.'], ['When to see a clinician', 'Under 35: after 12 months of trying. 35 or older: after 6 months. Sooner if your cycles are irregular or absent, or you have a known condition such as PMOS (formerly PCOS) or endometriosis.']]],
+  c: ['Using the rules safely', [['Learn it from a teacher', 'Fertility awareness is only as reliable as the charting. A certified Sensiplan or NFP teacher can check your first charts, which is when most mistakes happen.'], ['How effective it is', 'Used exactly by the rules, Sensiplan led to about 0.4 pregnancies per 100 women in a year, and 1.8 with real-life use (Frank-Herrmann et al., 2007). Those figures are for the taught method, not for this demo.'], ['On red days', 'Avoid intercourse, or use a barrier method such as condoms. Barriers carry a little more risk than abstaining.'], ['When in doubt, it’s red', 'Any mucus or feeling of wetness counts. If you missed a mucus entry, treat the day as fertile. A missed or doubtful temperature never counts toward the 3.'], ['Special times need special rules', 'After a birth, while breastfeeding, after stopping hormonal contraception, in perimenopause, and with irregular cycles such as PMOS (formerly PCOS), the standard rules need adapting with a teacher.'], ['It doesn’t protect against infections', 'Fertility awareness prevents pregnancy only. Use condoms to protect against sexually transmitted infections.']]] };
+const tips = k => `<section class="sec"><h2>${TIPS[k][0]}</h2><div class="tips">${TIPS[k][1].map(x => `<article><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join('')}</div></section>`;
+const atypicalInfo = () => { const c = data().starts.length ? E.cycle(data(), S.sel) : null; return `<section class="sec"><h2>Exceptions and atypical cycles</h2><p class="mut">The standard rules fit a typical, fully logged cycle. When something falls outside them, this tool plays it safe and warns you.</p><div class="tips">
+  <article><h3>Missed mucus entry</h3><p>An unlogged day could have been fertile, so the 3-day count starts again after it.</p></article>
+  <article><h3>Missed or doubtful temperature</h3><p>We ask first. Logged as missed, it never counts toward the 3 higher readings, and the cycle stays typical.</p></article>
+  <article><h3>Unusual temperature rise</h3><p>Sensiplan has special rules for a low third reading or a drop during the rise. This tool leaves them out, so the cycle can stay red longer.</p></article></div>
+  <div class="data"><h3 style="font-size:19px">When to use the atypical cycle setting</h3><p style="margin-top:6px">Use it if the tool shows an exception, or if you are ill, breastfeeding, have recently given birth, have stopped hormonal contraception, are in perimenopause, or have irregular cycles such as with PMOS (formerly PCOS). On the contraception side, it turns off every green day in the cycle. A teacher can show you which rules fit.</p><p style="margin-top:8px"><b>After 3 atypical cycles, please visit your provider.</b></p>${c && !E.exceptions(c.L, c.D).any && !E.exceptions(c.L, c.D).asking && !c.atypical ? '<div class="row" style="max-width:340px"><button data-act="atyp">Use atypical cycle</button></div>' : ''}</div></section>`; };
+const startForm = (lab, btn) => `<label for="sd" style="font-weight:700;display:block;margin-bottom:6px">${lab}</label><input type="date" id="sd" min="${E.toISO(realToday() - 60)}" max="${E.toISO(realToday())}" aria-describedby="se"><p class="err" id="se" role="alert" style="margin-top:8px">${esc(S.err)}</p><div class="row"><button class="pri" data-act="start">${btn}</button>${S.ask ? '<button data-act="noask">Cancel</button>' : ''}</div>`;
+// ---------- How many cycles it needs ----------
+function cyclesBox() {
+  const p = data().starts.length ? E.pattern(data(), today()) : { count: 0, firsts: [], lens: [] }, n = p.count, f = mode() === 'f';
+  const rg = (a, b) => a === b ? `day ${a}` : `days ${a} to ${b}`, lo = Math.min(...p.lens), hi = Math.max(...p.lens);
+  const seen = n < 3 ? `<p style="margin-top:8px">${n ? `Too early for a personal estimate: ${one(3 - n, 'more cycle')} for a first look.` : 'No finished cycle with a temperature rise yet, so there is no personal estimate.'}</p>`
+    : `<p style="margin-top:8px"><b>${n < 12 ? 'Early estimate, not reliable yet.' : 'Your personal estimate, from ' + n + ' cycles.'}</b> Your temperature first rose on ${rg(p.earliest, p.latest)}. Going by your earliest rise, expect your fertile days to start by <b>day ${Math.max(1, p.earliest - 7)}</b>, or sooner if you notice mucus.</p>`;
+  const row = (on, h, t) => `<li class="${on ? 'yes' : ''}"><b>${h}</b><span>${t}</span></li>`;
+  return `<section class="sec" id="need"><h2>How many cycles does it need?</h2><p class="lead"><b>12 charted cycles</b> to predict your pattern reliably. Today’s answer doesn’t wait for that: it reads the signs you log each day.</p>
+  <div class="data"><p style="font-size:20px;font-weight:700">You have ${n} of 12</p><div class="twelve" role="img" aria-label="${n} of 12 cycles">${Array.from({ length: 12 }, (_, i) => `<svg class="${i < n ? 'on' : ''}" aria-hidden="true"><use href="#bee"/></svg>`).join('')}</div>
+  <p class="mut" style="font-size:15px">A cycle counts once it is finished and shows a clear temperature rise.${p.lens.length ? ` You have period dates for ${one(p.lens.length, 'finished cycle')}${p.lens.length > 1 ? `, ${lo === hi ? lo : lo + ' to ' + hi} days long` : ''}.` : ''}</p>${seen}
+  ${f ? '' : '<p style="margin-top:8px"><b>An estimate never turns a day green.</b> Only the signs you log in this cycle can.</p>'}</div>
+  <ol class="need">${row(true, 'Cycle 1', f ? 'Mucus shows your fertile days as they happen. The temperature check needs 6 readings before the rise.' : 'Every day is red until both checks finish. The temperature check needs 6 readings before the rise.')}
+  ${row(n >= 1, 'Cycle 2', f ? 'You can compare with one finished cycle.' : 'Days 1 to 5 can be green if your last cycle had a confirmed rise and you see no mucus. A rise on day 12 or earlier shortens this.')}
+  ${row(n >= 3, '3 cycles', 'The usual learning phase. Go over these charts with a teacher.')}
+  ${row(n >= 12, '12 cycles', 'Enough to see your own earliest fertile day. Illness, stress, birth or stopping hormones can still change it.')}</ol>
+  <p class="mut" style="font-size:14px;margin-top:10px">Based on symptothermal guidance from pro familia, Germany.</p></section>`;
+}
+// ---------- Bringing data in from another app ----------
+const APPS = [['Natural Cycles', 'Download your data from your account on their website. Choose the .zip, or “Daily Entries.csv” inside it.'], ['Clue', 'Ask for a copy of your data in the app’s settings. Choose the .zip or the .json file.'], ['Flo', 'Ask their support team in the app for a data export, as a JSON file.'], ['drip', 'Export your data in the app’s settings. Choose the .csv file.'], ['Apple Health', 'In the Health app, tap your picture, then Export All Health Data. Choose the .zip. It can take a minute.'], ['Another app', 'A .csv file works if it has a date column and a column for period, temperature or mucus.']];
+function importBox() {
+  if (S.sample) return ''; const m = S.imp, has = Object.keys(mine.imp || {}).length || Object.values(mine.days).some(d => d.i || d.it || d.im || d.ib); let h = '';
+  if (m && m.busy) h = '<p role="status"><b>Reading your file…</b></p>';
+  else if (m && m.res) { const r = m.res, k = r.n, cy = r.starts.length;
+    h = `<div class="prev" id="prev" tabindex="-1"><h3 style="font-size:20px">Found in your ${esc(r.source)} file</h3><p class="mut">${short(E.toN(r.first))} ${r.first.slice(0, 4)} to ${short(E.toN(r.last))} ${r.last.slice(0, 4)}</p>
+    <ul class="found"><li class="${cy ? 'y' : ''}"><b>${cy}</b>${cy === 1 ? 'period' : 'periods'}</li><li class="${k.temps ? 'y' : ''}"><b>${k.temps}</b>${k.temps === 1 ? 'temp' : 'temps'}</li><li class="${k.mucus ? 'y' : ''}"><b>${k.mucus}</b>${k.mucus === 1 ? 'mucus entry' : 'mucus entries'}</li></ul>
+    ${r.ambiguous ? `<p><b>Check the dates.</b> The file’s dates could be read two ways. Is the first period ${short(E.toN(r.starts[0] || r.first))}?</p><div class="row"><button data-act="swap">No, swap day and month</button></div>` : ''}
+    ${k.mucus ? '' : '<p style="margin-top:10px"><b>No cervical mucus in this file.</b> That’s normal: most apps don’t track it well, or at all. Your history still helps. Start logging mucus here today, because it can’t be filled in from memory.</p>'}
+    ${k.temps ? '' : '<p style="margin-top:10px"><b>No temperatures either.</b> Period dates show how long your cycles are, but only cycles with a temperature rise count toward the 12.</p>'}
+    <p style="margin-top:10px"><b>Imported entries never turn a day green.</b> They help estimate your pattern. Your own entries here are kept and never overwritten.</p>
+    <div class="row"><button class="pri" data-act="impyes">Add to my calendar</button><button data-act="impno">Cancel</button></div></div>`; }
+  else h = `<div class="row"><button class="pri" data-act="pickfile">Choose a file</button>${has ? `<button data-act="unimp">${S.un ? 'Tap again to remove imported data' : 'Remove imported data'}</button>` : ''}</div><p class="err" role="alert" style="margin-top:8px">${esc(m && m.err || '')}</p><p role="status" style="font-weight:700">${esc(m && m.ok || '')}</p>
+    <details><summary>How to get your file</summary><ul class="apps">${APPS.map(a => `<li><b>${a[0]}:</b> ${a[1]}</li>`).join('')}</ul></details>`;
+  return `<section class="sec" id="import"><h2>Coming from another app?</h2><p class="mut">Bring your period dates and temperatures with you. The file is read on this device and isn’t uploaded anywhere. Most apps don’t record cervical mucus, and that’s fine.</p><div class="data">${h}</div></section>`;
+}
+async function takeFile(file) {
+  S.imp = { busy: true }; track(); let raw = null, err = '';
+  try { raw = await I.read(file); } catch (e) { err = e.message === 'big' ? 'That file is too large to read here.' : 'That file couldn’t be opened. If it is a .zip, unzip it and choose the .csv, .json or .xml file inside.'; }
+  if (raw) showFile(raw, {}); else { S.imp = { err }; track(); } const p = $('prev') || $('import'); if (p) { p.scrollIntoView({ block: 'start' }); if ($('prev')) p.focus({ preventScroll: true }); }
+}
+function showFile(raw, opt) {
+  let r = null; try { r = raw.health ? I.finish(raw.health, E.toISO(realToday())) : I.parse(raw.text, E.toISO(realToday()), opt); } catch (e) {}
+  S.imp = r && r.first ? { raw, res: r, dmy: r.dmy } : { err: 'No period, temperature or mucus entries were found in that file. Nothing was changed.' }; track();
+}
+function dataBox() {
+  if (S.sample) return '';
+  const has = mine.starts.length;
+  return `<section class="sec"><h2>Your data stays with you</h2><p class="mut">Entries are saved in this browser, on this device only. Nothing is sent anywhere, so nobody else can see them, and another phone or computer won’t have them. Clearing your browser data deletes them, so keep a backup.</p><div class="data"><p class="${canSave ? '' : 'err'}">${canSave ? (has ? '✓ Saved on this device' : 'Nothing saved yet') : 'This browser isn’t letting the page save. Your entries will be lost when you close it, so copy a backup.'}</p>
+  <div class="row">${has ? '<button data-act="copy">Copy a backup</button>' : ''}<button data-act="bk">Restore a backup</button>${has ? `<button data-act="del">${S.del ? 'Tap again to delete everything' : 'Delete my data'}</button>` : ''}</div>
+  ${S.bk ? `<textarea id="bt" aria-label="Backup text" placeholder="Paste your backup here">${S.bk === true ? '' : esc(S.bk)}</textarea>${S.bk === true ? '<div class="row"><button class="pri" data-act="restore">Restore</button></div>' : ''}` : ''}<p role="status" style="margin-top:8px;font-weight:700">${esc(S.msg)}</p>
+  ${has ? `<label class="ck"><input type="checkbox" id="pr" ${mine.prior ? 'checked' : ''}> My last cycle before I started here had a confirmed temperature rise (lets early days count as infertile when there is no mucus)</label>` : ''}</div></section>`;
+}
+function track(focus) {
+  const k = mode(), smp = S.sample; let h = '';
+  if (smp) h += `<div class="demo"><b>Sample cycle, not real data. Day ${smp.day} of 28.</b><button data-act="nextday" class="pri" ${smp.day >= 28 ? 'disabled' : ''}>Next day →</button><button data-act="play">${smp.play ? 'Pause' : 'Play'}</button><button data-act="samplex">${['Show an atypical cycle', 'Show 3 atypical cycles', 'Show a typical cycle'][smp.ex || 0]}</button><button data-act="exit">Exit sample</button>${smp.day >= 28 ? `<a class="btn pri" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h12V9.5"/></svg>Back to home page</a>` : ''}</div>`;
+  if (k === 'c') h += '<p class="note"><b>Educational demo.</b> Don’t rely on it to avoid pregnancy: learn the method with a teacher.</p>';
+  if (!data().starts.length) {
+    h += `<div class="grid"><section class="box"><h1 tabindex="-1" style="font-size:28px;margin-bottom:12px">${k === 'f' ? 'Find your most fertile days' : 'Is today red or green?'}</h1>${startForm('When did your last period start?', 'Start my calendar')}</section><section class="box" style="background:var(--yel);color:#111;border-color:#111"><h2 style="font-size:24px">Just looking?</h2><p style="margin:8px 0 12px">Watch a sample cycle fill in, one day at a time.</p><button data-act="sample" style="background:#fff;color:#111;border-color:#111">Try a sample cycle</button></section></div>${importBox()}${cyclesBox()}${dataBox()}${atypicalInfo()}${tips(k)}`;
+    $('tb').innerHTML = h; pin({ cls: 'todo', ic: 'ask', h: 'Add your last period', p: 'Then log today’s signs to see your answer.' }); return;
+  }
+  const T = today(), first = smp ? realToday() - 27 : Math.min(...data().starts.map(E.toN)); if (S.sel == null || S.sel > T || S.sel < first) S.sel = T;
+  const o = info(S.sel), c = o.c, l = o.l;
+  if (S.step === 'auto') S.step = l.m == null ? 'm' : l.t == null && !l.mt ? 't' : l.b == null ? 'b' : 'done';
+  const al = o.a.why === 'newcycle' ? `<div class="alert"><b>Did a new cycle start on ${short(c.start + o.a.pd - 1)}?</b><div class="row"><button class="pri" data-nc="${c.start + o.a.pd - 1}">Yes, start a new cycle</button><button data-nb="${c.start + o.a.pd - 1}">No, it was spotting</button></div></div>` : '';
+  const live = c.end === Infinity, cyc = (c.index ? `<button data-cyc="${c.start - 1}">← Earlier cycle</button>` : '') + (live ? '' : `<button data-cyc="${c.end + 1}">Later cycle →</button>`);
+  h += `<div class="grid"><section class="box"><div class="dayb"><button data-go="-1" aria-label="Previous day" ${S.sel <= first ? 'disabled' : ''}>←</button><div><h1 tabindex="-1">Day ${c.D}</h1><p>${S.sel === T && !smp ? 'Today, ' : ''}${fmt(S.sel)}</p></div><button data-go="1" aria-label="Next day" ${S.sel >= T ? 'disabled' : ''}>→</button></div>${question(S.sel, l)}${al}</section>${answer(o)}</div>${providerBox(o)}${askBox(o)}${exceptionBox(o)}
+  <section class="cal"><h2>Your calendar</h2><p class="mut">Each day you log fills a box. Tap a day to see or change it.</p><div class="cg"><div><div class="days">${calendar(c, S.sel)}</div>
+  <div class="leg">${k === 'c' ? `<span><b style="background:var(--rs);display:flex;padding:2px">${sm.rb}</b>red: fertile</span><span>${sm.g}green: infertile</span>` : `<span>${sm.b}more bees: more fertile</span>`}<span><b class="fl">!</b>exception</span><span><i class="m0"></i>dry</span><span><i class="m1"></i>moist</span><span><i class="m2"></i>sticky</span><span><i class="m3"></i>clear, stretchy</span></div></div>
+  <div class="curve"><svg id="cv" role="img" aria-label="Temperature curve and mucus for this cycle"></svg></div></div>
+  ${smp ? '' : S.ask ? `<div class="box" style="margin-top:16px">${startForm('First day of your new period', 'Start new cycle')}</div>` : `<div class="row" style="max-width:420px"><button data-act="ask">My period started</button>${live ? '' : '<button data-act="now">Go to today</button>'}${cyc}</div>`}</section>${cyclesBox()}${importBox()}${atypicalInfo()}${dataBox()}${tips(k)}`;
+  $('tb').innerHTML = h; curve(); pin(o, c.D); S.pop = 0;
+  if (focus === 'q') { const q = $('qf'); if (q) q.focus({ preventScroll: true }); }
+}
+let said = '';
+function pin(o, D) {
+  const p = $('pin'); p.hidden = false; p.className = o.cls;
+  const lab = D ? (S.sel === today() && !S.sample ? 'Today: ' : 'Day ' + D + ': ') : '';
+  const nx = o.next ? (o.cls === 'todo' ? o.p : o.f ? o.next[0] : o.a.why === 'counting' || o.a.why === 'mucus' || o.a.why === 'open' ? [o.next[0], o.next.find(x => x.startsWith('Earliest'))].filter(Boolean).join(' ') : o.next[0]) : o.p;
+  p.firstElementChild.innerHTML = (o.f && o.cls !== 'todo' ? `<div class="mb">${[1, 2, 3, 4, 5].map(i => `<svg class="${i <= o.a.bees ? 'on' : ''}" aria-hidden="true"><use href="#bee"/></svg>`).join('')}</div>` : o.cls === 'red' ? '<svg class="rbp" aria-hidden="true"><use href="#beered"/></svg>' : o.ic ? ICON[o.ic] : '') + `<div><strong>${lab}${o.h}</strong><span>${nx}</span>${o.many >= 3 ? `<span class="pw"><b class="fl">!</b> ${o.many} atypical cycles: please visit your provider</span>` : o.warn ? `<span class="pw"><b class="fl">!</b> ${o.x.any ? 'This looks like an atypical cycle' : 'Did you miss a temperature?'}</span>` : ''}</div>`;
+  const t = lab + o.h + (o.many >= 3 ? '. ' + o.many + ' atypical cycles: please visit your provider.' : o.warn ? (o.x.any ? '. This looks like an atypical cycle.' : '. Did you miss a temperature?') : ''); if (t !== said) { said = t; $('live').textContent = t; }
+}
+
+// ---------- Chart: compare the methods ----------
+let O = 11, fever = true;
+const NOISE = [.02, -.03, .04, -.01, .03, -.04, .01, .03, -.02, .02, -.03, .01, .04, -.02, 0, .03, -.01, .02, -.03, .02, .01, -.02, .03, -.01, .02, -.03, .01, .03, -.02, .02, -.01, .03, -.02, .01, .02, -.01, .03, -.02];
+function model(O, fev) {
+  const L = O + 14, days = [], mS = Math.max(5, O - 5), D0 = Math.max(7, O - 4);
+  for (let d = 1; d <= L; d++) { const m = d <= 4 ? 'period' : d < mS ? 'dry' : d <= O - 3 ? 'creamy' : d <= O ? 'clear' : 'dry'; let t = (d > O ? 36.72 : 36.32) + NOISE[d % NOISE.length]; const f = fev && d >= D0 && d <= D0 + 2 && d <= O; if (f) t += .45; days.push({ d, m, t: +t.toFixed(2), f }); }
+  let third, t1, cover; for (let i = 6; i + 2 < L; i++) { const c = Math.max(...days.slice(i - 6, i).map(x => x.t)); if (days[i].t > c && days[i + 1].t > c && days[i + 2].t >= c + .2) { t1 = i + 1; third = i + 3; cover = c; break; } }
+  const fm = days.find(x => x.m === 'creamy' || x.m === 'clear').d, mO = Math.min(6, fm), mC = Math.max(third, O + 3);
+  days.forEach(x => { x.bio = x.d >= O - 5 && x.d <= O + 1; x.r = [x.d >= 8 && x.d <= 19, x.d >= 6 && x.d <= third, x.d >= mO && x.d <= mC]; });
+  return { O, L, days, t1, third, cover, fm, mC, miss: [0, 1, 2].map(k => days.filter(x => x.bio && !x.r[k]).map(x => x.d)) };
+}
+const list = a => a.length === 1 ? 'day ' + a[0] : 'days ' + a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+function drawCmp() {
+  const M = model(O, fever), el = $('cmp'), W = el.clientWidth || 340, H = 452, pl = 4, cw = (W - 8) / M.L, X = d => pl + (d - .5) * cw, Y = t => 26 + (37.2 - t) / 1 * 150, NM = ['Standard Days: calendar', 'Temperature only', 'Temperature + mucus: Sensiplan'];
+  const b = M.days.filter(x => x.bio); let s = `<rect x="${X(b[0].d) - cw / 2}" y="18" width="${cw * b.length}" height="${H - 40}" fill="light-dark(#ffe79a,#4d3f0c)"/><text x="${X(b[3].d)}" y="13" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">truly fertile</text>`;
+  s += `<line x1="${X(O)}" x2="${X(O)}" y1="18" y2="212" stroke="var(--ink)" stroke-width="2"/><text x="${X(O) + 5}" y="190" font-size="12" font-weight="700" fill="var(--ink)">ovulation</text>`;
+  s += `<polyline points="${M.days.map(x => X(x.d) + ',' + Y(x.t)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>` + M.days.map(x => `<circle cx="${X(x.d)}" cy="${Y(x.t)}" r="${x.f ? 5 : 3}" fill="${x.f ? 'var(--red)' : 'var(--ink)'}"/>`).join('');
+  const fv = M.days.filter(x => x.f); if (fv.length) s += `<text x="${X(fv[0].d) - 6}" y="${Y(fv[0].t) - 10}" font-size="13" font-weight="700" fill="var(--red)" text-anchor="middle">fever</text>`;
+  s += `<text x="4" y="${Y(36.32) + 26}" font-size="12" fill="var(--mut)">waking temperature</text>`;
+  const mc = { period: 'var(--rs)', dry: '#c9c5ba', creamy: '#fff0b8', clear: '#ffc400' }; M.days.forEach(x => s += `<circle cx="${X(x.d)}" cy="224" r="${Math.min(cw * .42, 9)}" fill="${mc[x.m]}" stroke="${x.m === 'creamy' || x.m === 'clear' ? 'light-dark(#111,#fff)' : 'none'}" stroke-width="${x.m === 'clear' ? 2 : 1}"/>`);
+  NM.forEach((nm, k) => { const y = 258 + k * 58; s += `<text x="4" y="${y}" font-size="13" font-weight="700" fill="var(--ink)">${nm}</text>`; M.days.forEach(x => { const ms = M.miss[k].includes(x.d), red = x.r[k], x0 = X(x.d) - cw / 2 + .75, w = cw - 1.5;
+    s += `<rect x="${x0}" y="${y + 7}" width="${w}" height="26" fill="${ms ? '#fff' : red ? 'var(--rs)' : 'var(--gs)'}" stroke="${ms ? '#b3261e' : 'none'}" stroke-width="2.5"/>` + (ms ? `<text x="${X(x.d)}" y="${y + 27}" text-anchor="middle" font-size="20" font-weight="700" fill="#b3261e">!</text>` : ''); }); });
+  for (let d = 1; d <= M.L; d += cw < 18 ? 3 : cw < 26 ? 2 : 1) s += `<text x="${X(d)}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--mut)">${d}</text>`;
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.style.height = H + 'px'; el.innerHTML = s;
+  $('ov').value = O; $('ovo').textContent = O; $('fev').setAttribute('aria-pressed', fever); $('fev').textContent = fever ? 'Fever: on' : 'Fever: off'; document.querySelectorAll('[data-ov]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.ov === O));
+  $('mis').innerHTML = ['Standard Days', 'Temperature only', 'Temperature + mucus'].map((n, k) => { const q = M.miss[k].length; return `<div class="${k === 2 && !q ? 'us' : q ? 'bad' : 'ok'}"><b>${q}</b>missed with <strong>${n}</strong></div>`; }).join('');
+  $('cleg').innerHTML = `<span><i style="background:var(--rs);border-radius:0"></i>marked fertile</span><span><i style="background:var(--gs);border-radius:0;box-shadow:0 0 0 1px var(--grn)"></i>marked infertile</span><span><b style="color:var(--red)">!</b>fertile but marked infertile</span><span><i style="background:var(--rs)"></i>period</span><span><i class="m0"></i>dry</span><span><i class="m1"></i>creamy</span><span><i class="m3"></i>clear, stretchy</span>`;
+  const mS = M.miss[0], mT = M.miss[1];
+  $('rules').innerHTML = [['Calendars assume, mucus observes', `The Standard Days Method treats days 8–19 as fertile in every cycle and is meant for cycles of 26–32 days. This cycle is ${M.L} days${M.L < 26 || M.L > 32 ? ', outside that range' : ''}${mS.length ? `, and the fixed days miss ${list(mS)}` : ''}.`],
+    ['Mucus opens the window early enough', M.fm < 6 ? `Mucus appears on day ${M.fm}, before the calendar rule ends, so the window opens that day. Temperature stays low until after ovulation, so it can’t warn you.` : `Temperature stays low until after ovulation, so it can’t warn you. Here mucus appears on day ${M.fm}. Try Early: with ovulation on day 10, mucus is the only warning.`],
+    ['Mucus double-checks the close', fever ? `The fever looks like a temperature rise on days ${M.third - 2}–${M.third}. Temperature only closes the window on day ${M.third}${mT.some(d => d > M.third) ? ', before the egg is gone' : ''}. With mucus, it stays open until day ${M.mC}.` : `Three higher readings end on day ${M.third}, and the third day after peak mucus is day ${O + 3}. Turn the fever on to see what happens when temperature misleads.`],
+    ['Where wearables fit', 'A wearable can log temperature all night, with no thermometer at a set time, and may spot disturbed nights. Mucus is still the signal that sees the fertile window coming and confirms it has closed.']].map(x => `<article><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join('');
+  pin({ cls: 'todo', h: `Fertile days missed: ${mS.length}, ${mT.length}, ${M.miss[2].length}`, p: `Standard Days ${mS.length} · Temperature ${mT.length} · Temperature + mucus ${M.miss[2].length}` });
+}
+
+// ---------- Moving around ----------
+const VIEWS = ['home', 'fertility', 'contraception', 'chart'];
+function route(ev) {
+  const v = location.hash.slice(1); S.view = VIEWS.includes(v) ? v : 'home'; S.imp = null; S.bees = 0; S.err = ''; S.ask = S.del = false;
+  if (S.sample && (S.view === 'home' || S.view === 'chart')) stop();
+  $('home').hidden = S.view !== 'home'; $('chart').hidden = S.view !== 'chart'; $('track').hidden = S.view !== 'fertility' && S.view !== 'contraception';
+  document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === S.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (S.view === 'home') { $('pin').hidden = true; } else if (S.view === 'chart') drawCmp(); else { S.step = 'auto'; track(); }
+  if (ev) { scrollTo(0, 0); const h = document.querySelector('main:not([hidden]) h1'); if (h) h.focus({ preventScroll: true }); }
+}
+let timer = 0; function stop() { clearInterval(timer); timer = 0; if (S.sample) S.sample.play = false; }
+function nextDay() { const s = S.sample; if (!s || s.day >= 28) { stop(); track(); return; } s.day++; const r = (s.ex ? SAMPLE_X : SAMPLE)[s.day - 1]; S.sel = today(); S.pop = S.sel; put(S.sel, row(r)); S.step = 'done'; if (s.day >= 28) stop(); track(); }
+function addStart(iso) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(iso)) return 'Choose the first day of your period.'; const n = E.toN(iso), T = realToday();
+  if (n > T) return 'That date is in the future.'; if (n < T - 60) return 'That is more than 60 days ago. If your period hasn’t come since, take a pregnancy test and talk to a clinician.';
+  const near = mine.starts.map(E.toN).find(s => s !== n && Math.abs(s - n) < 10); if (near != null) return `You already have a cycle starting on ${short(near)}. Cycles need to be at least 10 days apart.`;
+  if (!mine.starts.includes(iso)) mine.starts.push(iso); mine.starts.sort(); const l = mine.days[iso] || {}; mine.days[iso] = { ...l, b: 'period' }; save(); return '';
+}
+function saveTemp() {
+  let v = $('tt').value.trim().replace(',', '.'); const x = $('tx').checked;
+  if (!/^\d{2,3}(\.\d{1,2})?$/.test(v)) { S.err = 'Enter a temperature such as 36.55.'; } else {
+    v = +v; if (v >= 93 && v <= 107) { S.err = `That looks like °F. In °C it is ${((v - 32) / 1.8).toFixed(2)}. Enter that instead.`; }
+    else if (v < 35 || v > 41) S.err = 'That isn’t a likely waking temperature. Check it and try again.';
+    else { S.err = ''; put(S.sel, { t: v, x: x || v >= 37.5, mt: null, ok: null }); S.step = log(S.sel).b == null ? 'b' : 'done'; S.pop = S.sel; track('q'); return; } }
+  $('te').textContent = S.err; $('tt').focus();
+}
+const ACT = {
+  samplex() { const ex = ((S.sample && S.sample.ex || 0) + 1) % 3, day = ex ? 17 : 11; stop(); S.sample = { day, data: sampleData(day, ex), play: false, ex }; S.sel = today(); S.step = 'done'; S.bees = 0; track(); },
+  atyp() { const c = E.cycle(data(), S.sel), k = E.toISO(c.start), a = data().atypical; if (a[k]) delete a[k]; else a[k] = true; save(); S.bees = 0; track(); const x = $('exc'); if (x) x.focus({ preventScroll: true }); },
+  sample() { stop(); S.sample = { day: 11, data: sampleData(11), play: false }; S.sel = today(); S.step = 'done'; if (S.view === 'home') location.hash = '#contraception'; else { track(); scrollTo(0, 0); } },
+  nextday() { stop(); nextDay(); }, exit() { stop(); S.sample = null; S.sel = null; S.step = 'auto'; S.bees = 0; track(); },
+  play() { if (timer) { stop(); track(); return; } if (S.sample.day >= 28) { S.sample.day = 11; S.sample.data = sampleData(11, S.sample.ex); } S.sample.play = true; timer = setInterval(nextDay, 1500); nextDay(); },
+  start() { S.err = addStart($('sd').value); if (!S.err) { S.ask = false; S.sel = realToday(); S.step = 'auto'; S.bees = 0; track('q'); } else { $('se').textContent = S.err; $('sd').focus(); } },
+  ask() { S.ask = true; S.err = ''; track(); $('sd').focus(); }, noask() { S.ask = false; S.err = ''; track(); }, now() { S.sel = today(); S.step = 'auto'; track(); },
+  temp: saveTemp, skipt() { S.err = ''; put(S.sel, { t: null, x: null, ok: null, mt: true }); S.step = log(S.sel).b == null ? 'b' : 'done'; track('q'); },
+  async copy() { const s = JSON.stringify(mine); try { await navigator.clipboard.writeText(s); S.bk = false; S.msg = 'Backup copied. Paste it into a note only you can see.'; } catch (e) { S.bk = s; S.msg = 'Select and copy the text above.'; } track(); },
+  need() { $('need').scrollIntoView({ block: 'start' }); },
+  pickfile() { const f = document.createElement('input'); f.type = 'file'; f.id = 'file'; f.accept = '.csv,.json,.zip,.xml,.txt,.cluedata'; f.hidden = true; const old = $('file'); if (old) old.remove(); document.body.append(f); f.onchange = () => { if (f.files[0]) takeFile(f.files[0]); f.remove(); }; f.click(); },
+  swap() { showFile(S.imp.raw, { dmy: !S.imp.dmy }); }, impno() { S.imp = null; track(); },
+  impyes() { const r = I.merge(mine, S.imp.res), src = S.imp.res.source; save(); S.imp = { ok: mine.starts.length ? `Added ${one(r.added, 'cycle')} from ${src}.${canSave ? '' : ' This browser isn’t saving, so it will be lost when you close the page.'}` : `Entries from ${src} are saved. Add the first day of your last period to see them.` }; S.sel = null; S.step = 'auto'; S.bees = 0; track(); const q = $('need'); if (q) q.scrollIntoView({ block: 'start' }); },
+  unimp() { if (!S.un) { S.un = true; track(); return; } S.un = false; I.unmerge(mine); save(); S.imp = { ok: 'Imported data removed. Your own entries are still here.' }; S.sel = null; S.step = 'auto'; track(); },
+  bk() { S.bk = !S.bk; S.msg = ''; track(); const b = $('bt'); if (b) b.focus(); },
+  restore() { let o = null; try { o = clean(JSON.parse($('bt').value)); } catch (e) {} if (!o) { S.msg = 'That isn’t a 2 Bee backup. Nothing was changed.'; const v = $('bt').value; track(); $('bt').value = v; return; } mine = o; save(); S.bk = false; S.msg = 'Backup restored.'; S.sel = null; S.step = 'auto'; track(); },
+  del() { if (!S.del) { S.del = true; track(); return; } mine = blank(); S.del = false; S.msg = 'Everything was deleted from this device.'; try { localStorage.removeItem(KEY); } catch (e) {} S.sel = null; S.step = 'auto'; S.bees = 0; track(); } };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+  if (b.id === 'pin') { const el = S.view === 'chart' ? $('mis') : $('ans') || $('sd'); if (el) el.scrollIntoView({ block: 'start' }); return; }
+  if (d.act !== 'del') S.del = false; if (d.act !== 'unimp') S.un = false; if (S.sample && !d.act) stop();
+  if (d.act) ACT[d.act]();
+  else if (d.m) { put(S.sel, { m: +d.m }); S.step = log(S.sel).t == null && !log(S.sel).mt ? 't' : log(S.sel).b == null ? 'b' : 'done'; S.pop = S.sel; track('q'); }
+  else if (d.b) { put(S.sel, { b: d.b }); S.step = log(S.sel).m == null ? 'm' : 'done'; track('q'); }
+  else if (d.missed || d.enter || d.keep) {
+    const c = E.cycle(data(), S.sel), ds = (d.missed || d.enter || d.keep).split(',').map(Number);
+    if (d.enter) { S.sel = c.start + ds[0] - 1; S.step = 't'; S.err = ''; track('q'); $('tt').focus(); return; }
+    ds.forEach(k => { const n = c.start + k - 1; put(n, d.keep ? { ok: true } : log(n).t != null ? { mt: true, x: true, ok: null } : { mt: true }); });
+    track(); const q = $('ask') || $('exc') || $('ans'); if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); } }
+  else if (d.cyc) { const c = E.cycle(data(), +d.cyc); S.sel = c.start; S.step = 'done'; S.err = ''; track(); const q = document.querySelector('.cal'); if (q) q.scrollIntoView({ block: 'start' }); }
+  else if (d.step) { S.step = d.step; S.err = ''; track('q'); }
+  else if (d.go) { S.sel += +d.go; S.step = 'auto'; S.err = ''; track(); const g = document.querySelector(`[data-go="${d.go}"]`); if (g && !g.disabled) g.focus({ preventScroll: true }); }
+  else if (d.day) { S.sel = +d.day; S.step = 'auto'; S.err = ''; track(); const g = document.querySelector(`[data-day="${d.day}"]`); if (g) g.focus({ preventScroll: true }); }
+  else if (d.nc) { if (S.sample) return; S.err = addStart(E.toISO(+d.nc)); S.sel = realToday(); S.step = 'auto'; S.bees = 0; track(); }
+  else if (d.nb) { put(+d.nb, { b: 'spot' }); track(); }
+  else if (d.ov) { O = +d.ov; drawCmp(); } else if (b.id === 'fev') { fever = !fever; drawCmp(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'tt') saveTemp(); });
+document.addEventListener('change', e => { if (e.target.id === 'pr') { mine.prior = e.target.checked; save(); track(); } });
+$('ov').addEventListener('input', e => { O = +e.target.value; drawCmp(); });
+addEventListener('hashchange', route); addEventListener('storage', e => { if (e.key === KEY && !S.sample) { load(); if (!$('track').hidden) track(); } });
+let w = 0; new ResizeObserver(() => { if (innerWidth !== w) { w = innerWidth; if (S.view === 'chart') drawCmp(); else curve(); } }).observe(document.body);
+load(); route();
+}
+
+</script>
+</body></html>

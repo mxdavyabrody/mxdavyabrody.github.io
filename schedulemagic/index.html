@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScheduleMagic demo</title>
+<meta name="description" content="An interactive demo of ScheduleMagic, a midwife shift scheduling app, with a made-up team.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161514);--ink:light-dark(#222,#eeeae6);--sky:light-dark(#f7f7f7,#1f1d1b);--mut:light-dark(#6b6b6b,#a9a39d);--line:light-dark(#e2e0dd,#34302d);--card:light-dark(#f7f6f4,#211f1d);--or:light-dark(#8a1c3c,#e57a98);--wood:light-dark(#b8743f,#d39a68);--okc:light-dark(#1f7a3a,#6fd08c);--h:light-dark(#d9e3f5,#1e3263);--n:light-dark(#d8eedd,#17402a);--e:light-dark(#f7dad5,#4c201c);--w:light-dark(#f6d9ea,#4a1f3b);--s:light-dark(#f5ebc2,#4a3d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:700;line-height:1.1;margin:0 0 .4em}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px}
+select,input[type=date]{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 10px;font-size:16px;width:100%}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.m{color:var(--mut)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(30px,4.6vw,46px);max-width:18ch;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+header .by{color:var(--wood)}
+header p{max-width:64ch;margin:0 0 6px;font-size:17px}
+header .by{font-weight:600;margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav button{background:transparent;border-color:var(--line);font-weight:500}
+nav button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.as{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:20px;padding:12px;background:var(--card);border-radius:12px;max-width:640px}
+.as>span{font-weight:600}
+.as .seg button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.as select{width:auto;flex:1 1 160px}
+</style>
+<style>
+.home{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}
+.home a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.home a:hover{text-decoration:underline;text-underline-offset:4px}
+.home a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style>
+<div class="home"><div class="in"><a id="home" href="../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Back to home page</a></div></div>
+<header class="band"><div class="in">
+<h1>ScheduleMagic</h1>
+<p>A working demo of ScheduleMagic, the scheduling app I designed for a midwifery group covering a hospital and several clinics. Enter the sites and everyone's requests once, then press one button to fill months of shifts. Every rule is checked for you, and anything that can't be covered is listed plainly. Switch to a midwife's view to see her own calendar and find someone to trade a shift with.</p>
+<p class="by">Designed by Davya Brody, CNM, ANP-BC</p>
+<div class="as" id="as"></div>
+<nav id="nav" aria-label="Demo steps"></nav>
+</div></header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}#panel{order:-1}}
+.note{font-size:14px;margin:10px 0 0}
+.pager{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pager h2{font-size:24px;margin:0;flex:1 1 auto}
+.strip{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;padding:3px}
+.tg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}
+.tg .chk{min-height:44px}
+.mo{table-layout:fixed}.mo td{vertical-align:top;background:var(--card);border-radius:8px;padding:6px;height:110px}
+.mo .dn{font-size:13px;font-weight:600;margin-bottom:4px}
+.mo .dn.out{color:var(--mut);font-weight:400}
+.ch{display:block;width:100%;min-height:30px;border:0;border-radius:6px;font-size:13px;padding:3px 6px;margin-top:3px;text-align:left;line-height:1.2}
+.ch.open{background:transparent;border:1.5px dashed var(--or);color:var(--or);font-weight:600}
+.ch.me{outline:2px solid var(--ink);outline-offset:-2px;font-weight:600}
+.c.dim{background:transparent;color:transparent;border:1px solid var(--line)}
+.tp{background:var(--bg);border-radius:12px;padding:12px;margin-top:10px}
+.tp .opts{margin-top:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--card)}
+.tag.p{color:var(--or)}.tag.ok{color:var(--okc)}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.wk{flex:1 0 58px;min-height:52px;padding:4px;border-radius:8px;font-size:13px;line-height:1.2;text-align:center}
+.wk b{display:block;font-weight:600}
+.wk.full{background:var(--card)}
+.wk.gap{border-color:var(--or);color:var(--or)}
+.wk.cur{outline:3px solid var(--ink);outline-offset:-1px}
+table{border-collapse:separate;border-spacing:4px;min-width:780px;width:100%}
+thead th{font:600 14px Montserrat,Inter,sans-serif;text-align:left;padding:2px 6px}
+th.rh{text-align:left;font:600 14px Montserrat,Inter,sans-serif;padding:6px 8px;border-radius:8px;width:132px;position:sticky;left:0;z-index:1}
+th.rh small{display:block;font:400 13px Inter,sans-serif;color:var(--mut)}
+.h{background:var(--h)}.n{background:var(--n)}.e{background:var(--e)}.w{background:var(--w)}.s{background:var(--s)}
+td{padding:0}
+.c{width:100%;border:0;border-radius:8px;font-size:14px;padding:6px 4px;line-height:1.2}
+.c.open{background:transparent;border:1.5px dashed var(--or);color:var(--or);font-weight:600}
+.c.empty{background:transparent;border:1.5px dashed var(--line);color:var(--mut)}
+.c.bad{outline:2.5px solid var(--or);outline-offset:-2.5px}
+.c.bad b{color:var(--or)}
+.c.sel{outline:3px solid var(--ink);outline-offset:-3px}
+#panel{background:var(--card);border-radius:16px;padding:20px}
+#panel h2{font-size:26px}
+#panel h3{font-size:18px;margin-top:18px}
+#panel label{display:block;font-size:14px;font-weight:500;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.big{width:100%;font-size:18px;min-height:56px}
+.nx{width:100%;margin-top:16px;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.figs div{font-size:13px;color:var(--mut);line-height:1.3}
+.figs b{display:block;font:600 28px Montserrat,Inter,sans-serif;color:var(--ink)}
+.figs .warn b{color:var(--or)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.site{background:var(--bg);border-radius:12px;padding:12px;margin-top:10px}
+.site .top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.site .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.days{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.days button{min-width:44px;padding:4px 6px;font-size:14px}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{min-width:44px;padding:4px}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px;margin:0!important;font-weight:600!important;font-size:16px!important}
+.chk input{width:22px;height:22px}
+.opts{display:grid;gap:6px;margin-top:10px}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%}
+.op small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.op i{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.op i.ok{color:var(--okc)}.op i.no{color:var(--or)}
+.op.cur{border-color:var(--ink)}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+.rqs{display:grid;gap:6px;margin-top:8px}
+.rq{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px}
+.openlist{max-height:300px;overflow:auto;margin-top:8px;display:grid;gap:4px}
+.openlist button{text-align:left;display:flex;justify-content:space-between;gap:8px;font-size:15px;border-color:var(--or)}
+.openlist small{color:var(--mut)}
+.blk{color:var(--or);font-weight:600}
+.good{color:var(--okc);font-weight:600}
+textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.msg{font-weight:600;margin:10px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+</style>
+<main class="band"><div class="in">
+<div class="wrap">
+<section aria-label="Schedule">
+<div class="pager"><h2 id="wkt"></h2><button id="prev" aria-label="Previous week">‹ Prev</button><button id="next" aria-label="Next week">Next ›</button></div>
+<div class="tg" id="tg"></div>
+<div class="strip" id="strip" aria-label="Weeks"></div>
+<div class="scroll" id="grid"></div>
+<p class="note m">Sample team, sites and dates, made up for this demo. Nothing you do here is saved or sent.</p>
+</section>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+</div></main>
+
+<style>
+#hours h2{font-size:28px}
+.hr{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hr strong{display:block;font-weight:600}
+.hr small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.bar{position:relative;height:16px;background:var(--card);border-radius:8px;overflow:hidden}
+.bar .t{position:absolute;left:75%;width:8.34%;top:0;bottom:0;background:light-dark(#b8743f40,#d39a6840)}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:8px}
+.bar .f.over{background:var(--or)}
+.hr .v{font:600 18px Montserrat,Inter,sans-serif;text-align:right}
+@media(max-width:600px){.hr{grid-template-columns:minmax(0,1fr) 70px}.bar{grid-column:1/-1;grid-row:2}}
+footer{border-top:1px solid var(--line);font-size:14px}
+</style>
+<section class="band" id="hours" style="padding-top:0"><div class="in">
+<h2 id="hrt">Hours this week</h2>
+<p class="m" style="margin-top:0">Full-time target is 36–40 h a week, shaded on each bar. Over 40 needs overtime approval.</p>
+<div id="hl"></div>
+</div></section>
+
+<footer class="band"><div class="in m">The full version also handles pay periods and overtime, several groups with their own supervisors, orientation and student rules, shift swaps and approvals, vacation deadlines, sick calls, and Excel and Amion-style exports.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const dt=D=>new Date(2027,0,4+D);
+const fmt=D=>dt(D).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtL=D=>dt(D).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const iso=D=>{const x=dt(D);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const fromIso=v=>{const [y,m,d]=v.split('-').map(Number);return Math.round((new Date(y,m-1,d)-dt(0))/864e5)};
+const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const WDL=['Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays','Sundays'];
+const HT={HD:{n:'Hospital day',t:'7a–7p',s:7,e:19,h:12,l:'h'},HN:{n:'Hospital night',t:'7p–7a',s:19,e:31,h:12,l:'h',nt:1},WS:{n:'Short shift',t:'7a–1p, Wed',s:7,e:13,h:6,l:'h'}};
+const P=[{id:'ana',n:'Ana R.'},{id:'bea',n:'Bea K.'},{id:'cho',n:'Chloe M.'},{id:'din',n:'Dina S.'},{id:'esm',n:'Esme T.'},{id:'fay',n:'Fay L.'},{id:'gia',n:'Gia P.'},{id:'han',n:'Hana O.'},{id:'jo',n:'Jo N.'},{id:'kim',n:'Kim D.'},{id:'iri',n:'Iris W.',pd:1}];
+const PM=Object.fromEntries(P.map(p=>[p.id,p]));
+const RT={off:'Time off',wd:'A weekday off every week',nt:'Hospital nights only',we:'No weekends'};
+
+const fresh=()=>({step:2,weeks:8,wk:0,sel:null,pub:false,asg:{},built:false,ms:0,hist:[],short:true,role:'sup',me:'ana',mine:true,view:'week',trades:[],tmsg:'',
+  sites:[{id:'N',n:'Clinic North',c:'n',days:[1,1,1,1,1,0,0],per:2,on:true},{id:'E',n:'Clinic East',c:'e',days:[1,1,1,1,0,0,0],per:1,on:true},{id:'W',n:'Clinic West',c:'w',days:[0,1,1,1,1,0,0],per:1,on:true}],
+  reqs:[{pid:'bea',t:'nt'},{pid:'cho',t:'wd',wd:1},{pid:'din',t:'off',f:14,to:20},{pid:'esm',t:'we'},{pid:'gia',t:'off',f:35,to:41},{pid:'han',t:'off',f:35,to:41},{pid:'ana',t:'off',f:37,to:43}]});
+let st=fresh();
+let SL=[],SM={};
+
+const TY=k=>{if(HT[k])return HT[k];const s=st.sites.find(x=>x.id===k);return {n:s.n,t:'8:30–5',s:8.5,e:17,h:8.5,l:s.c}};
+function gen(){
+  SL=[];
+  for(let D=0;D<st.weeks*7;D++){
+    const d=D%7,w=Math.floor(D/7);
+    const add=(k,i)=>{const t=TY(k);SL.push({id:k+D+'_'+i,k,i,D,d,w,s:D*24+t.s,e:D*24+t.e,h:t.h,nt:!!t.nt,hosp:t.l==='h'})};
+    add('HN',0);add('HD',0);if(d===2&&st.short)add('WS',0);
+    for(const s of st.sites)if(s.on&&s.days[d])for(let i=0;i<s.per;i++)add(s.id,i);
+  }
+  SM=Object.fromEntries(SL.map(s=>[s.id,s]));
+  for(const id in st.asg)if(!SM[id])delete st.asg[id];
+  if(st.sel&&!SM[st.sel])st.sel=null;
+  if(st.wk>=st.weeks)st.wk=0;
+}
+const lab=s=>fmt(s.D)+', '+TY(s.k).n.toLowerCase();
+const restBad=(n,x)=>n.nt&&!x.nt&&x.s>=n.s&&x.s<n.e+36;
+const mineOf=(pid,a)=>SL.filter(x=>a[x.id]===pid);
+function check(pid,sl,a,mine0){
+  const p=PM[pid],o=[];
+  const mine=(mine0||mineOf(pid,a)).filter(x=>x.id!==sl.id);
+  for(const r of st.reqs){if(r.pid!==pid)continue;
+    if(r.t==='off'&&sl.D>=r.f&&sl.D<=r.to)o.push('Requested time off');
+    if(r.t==='wd'&&sl.d===r.wd)o.push('Asked for '+WDL[r.wd]+' off');
+    if(r.t==='nt'&&!sl.nt)o.push('Asked for nights only');
+    if(r.t==='we'&&sl.d>=5)o.push('Asked for no weekends');}
+  if(mine.some(x=>x.D===sl.D))o.push('Already working that day');
+  if(mine.some(m=>Math.abs(m.D-sl.D)<=3&&(restBad(sl,m)||restBad(m,sl))))o.push('Needs 36 h rest after a night');
+  const wk=mine.filter(x=>x.w===sl.w);
+  if(p.pd){if(!sl.hosp)o.push('Per diem: hospital only');if(wk.length>=2)o.push('Per diem: 2 shifts a week');if(sl.d===6)o.push('Per diem: no Sundays')}
+  else{const h=wk.reduce((t,x)=>t+x.h,0)+sl.h;if(h>40)o.push('Would reach '+h+' h that week')}
+  return o;
+}
+function autofill(){
+  const a={},by=Object.fromEntries(P.map(p=>[p.id,[]]));
+  const ord=[...SL].sort((x,y)=>(x.w-y.w)||(y.hosp-x.hosp)||(x.D-y.D)||(y.nt-x.nt));
+  for(const s of ord){
+    let best=null,bs=1e9;
+    for(const p of P){
+      const mine=by[p.id];
+      if(check(p.id,s,a,mine).length)continue;
+      let sc=mine.reduce((t,x)=>t+(x.w===s.w?x.h:0),0)+mine.reduce((t,x)=>t+x.h,0)/200;
+      if(s.nt&&st.reqs.some(r=>r.pid===p.id&&r.t==='nt'))sc-=100;
+      if(p.pd)sc+=60;
+      if(s.nt&&mine.some(x=>x.nt&&x.D===s.D-1))sc-=15;
+      if(sc<bs){bs=sc;best=p.id}
+    }
+    if(best){a[s.id]=best;by[best].push(s)}
+  }
+  return a;
+}
+function issues(){
+  const m=new Map(),by=Object.fromEntries(P.map(p=>[p.id,[]]));
+  for(const s of SL){const pid=st.asg[s.id];if(pid)by[pid].push(s)}
+  for(const s of SL){const pid=st.asg[s.id];if(!pid)continue;const pr=check(pid,s,st.asg,by[pid]);if(pr.length)m.set(s.id,pr)}
+  return m;
+}
+const openSlots=()=>SL.filter(s=>!st.asg[s.id]);
+const save=()=>{st.hist.push(JSON.stringify(st.asg));if(st.hist.length>30)st.hist.shift()};
+const weekNeed=()=>{let h=0;for(const s of SL)if(s.w===0)h+=s.h;return h};
+const capacity=()=>P.reduce((t,p)=>t+(p.pd?24:40),0);
+
+function rows(){
+  const r=[['HD',0],['HN',0]];if(st.short)r.push(['WS',0]);
+  for(const s of st.sites)if(s.on)for(let i=0;i<s.per;i++)r.push([s.id,i]);
+  return r;
+}
+function tg(){
+  const mw=st.role==='mw';
+  $('tg').innerHTML='<div class="seg" role="group" aria-label="Calendar view"><button data-view="week" aria-pressed="'+(st.view==='week')+'">Week</button><button data-view="month" aria-pressed="'+(st.view==='month')+'">4 weeks</button></div>'+
+  (mw?'<label class="chk"><input type="checkbox" id="mine"'+(st.mine?' checked':'')+'> Only my shifts</label>':'');
+}
+const short=k=>HT[k]?({HD:'Hosp day',HN:'Hosp night',WS:'Short 7a–1p'})[k]:TY(k).n.replace('Clinic ','');
+function month(){
+  const w0=Math.floor(st.wk/4)*4,nw=Math.min(4,st.weeks-w0),mw=st.role==='mw';
+  $('wkt').textContent=fmt(w0*7)+' – '+fmt((w0+nw)*7-1);
+  $('prev').disabled=w0===0;$('next').disabled=w0+4>=st.weeks;
+  let h='<table class="mo"><thead><tr>'+WD.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>';
+  for(let w=w0;w<w0+nw;w++){h+='<tr>';for(let d=0;d<7;d++){const D=w*7+d;
+    let sl=SL.filter(s=>s.D===D);
+    if(mw&&st.mine)sl=sl.filter(s=>st.asg[s.id]===st.me||(st.built&&!st.asg[s.id]));
+    const chips=sl.map(s=>{const pid=st.asg[s.id];const cls=['ch',TY(s.k).l,pid?'':'open',mw&&pid===st.me?'me':'',st.sel===s.id?'sel':''].join(' ');
+      return '<button class="'+cls+'" data-s="'+s.id+'">'+short(s.k)+(pid?' · '+PM[pid].n:(st.built?' · open':''))+'</button>'}).join('');
+    h+='<td><div class="dn">'+fmt(D).slice(4)+'</div>'+(chips||(mw&&st.mine&&st.built?'<span class="m" style="font-size:13px">Off</span>':''))+'</td>'}h+='</tr>'}
+  $('grid').innerHTML=h+'</tbody></table>';
+}
+function grid(){
+  const iss=st.built?issues():new Map();
+  const D0=st.wk*7,mwv=st.role==='mw'&&st.mine;
+  $('wkt').textContent='Week of '+fmt(D0)+(st.weeks>1?' · '+(st.wk+1)+' of '+st.weeks:'');
+  $('prev').disabled=st.wk===0;$('next').disabled=st.wk>=st.weeks-1;
+  const op=openSlots();
+  $('strip').innerHTML=Array.from({length:st.weeks},(_,w)=>{const n=op.filter(s=>s.w===w).length;const cls=['wk',st.built?(n?'gap':'full'):'',w===st.wk?'cur':''].join(' ');
+    return '<button class="'+cls+'" data-wk="'+w+'" aria-label="Week of '+fmt(w*7)+(st.built?', '+(n?n+' open':'all covered'):'')+'"><b>'+fmt(w*7).slice(4)+'</b>'+(st.built?(n?n+' open':'Covered'):'—')+'</button>'}).join('');
+  $('grid').innerHTML='<table><thead><tr><th></th>'+WD.map((_,d)=>'<th>'+fmt(D0+d)+'</th>').join('')+'</tr></thead><tbody>'+
+  rows().map(([k,i])=>{const t=TY(k);return '<tr><th class="rh '+t.l+'">'+t.n+'<small>'+t.t+(st.sites.find(x=>x.id===k)?.per>1?' · '+(i+1):'')+'</small></th>'+WD.map((_,d)=>{
+    const s=SM[k+(D0+d)+'_'+i];if(!s)return '<td></td>';
+    const pid=st.asg[s.id],b=pid&&iss.has(s.id)&&st.role==='sup';
+    if(mwv&&pid&&pid!==st.me)return '<td><button class="c dim" data-s="'+s.id+'" aria-label="'+lab(s)+': not yours">·</button></td>';
+    const cls=['c',t.l,pid?'':(st.built?'open':'empty'),b?'bad':'',st.sel===s.id?'sel':'',st.role==='mw'&&pid===st.me?'sel':''].join(' ');
+    return '<td><button class="'+cls+'" data-s="'+s.id+'" aria-label="'+lab(s)+': '+(pid?PM[pid].n:'open')+'">'+(pid?PM[pid].n:(st.built?'Open':'—'))+(b?' <b>!</b>':'')+'</button></td>';
+  }).join('')+'</tr>'}).join('')+'</tbody></table>';
+}
+
+function figs(){
+  const req=SL.length,op=openSlots().length,bad=issues().size;
+  return '<div class="figs"><div><b>'+(req-op)+'</b>of '+req+' shifts filled</div><div class="'+(op?'warn':'')+'"><b>'+op+'</b>left open</div><div class="'+(bad?'warn':'')+'"><b>'+bad+'</b>breaking a rule</div></div>';
+}
+function openList(){
+  const op=openSlots();
+  if(!op.length)return '<p class="good">Every shift is covered.</p>';
+  return '<div class="openlist">'+op.map(s=>'<button data-open="'+s.id+'"><span>'+fmt(s.D)+'</span><small>'+TY(s.k).n+' '+TY(s.k).t.split(',')[0]+'</small></button>').join('')+'</div>';
+}
+function editor(){
+  const s=SM[st.sel],cur=st.asg[s.id];
+  const rs=P.map(p=>({p,pr:check(p.id,s,st.asg)})).sort((a,b)=>(a.pr.length>0)-(b.pr.length>0));
+  const none=!rs.some(r=>!r.pr.length||r.p.id===cur);
+  return '<h2>'+fmtL(s.D)+'</h2><p class="m">'+TY(s.k).n+' · '+TY(s.k).t.split(',')[0]+' · '+s.h+' h</p>'+
+  (none&&!cur?'<p class="blk">Nobody can take this shift without breaking a rule. Here is why, person by person.</p>':'<p>Pick who works this shift. Each option says whether it fits.</p>')+
+  '<div class="opts">'+rs.map(({p,pr})=>'<button class="op'+(cur===p.id?' cur':'')+'" data-a="'+p.id+'"><span><strong>'+p.n+(cur===p.id?' · working this':'')+'</strong><small>'+(pr.length?pr.join(' · '):'Fits every rule')+'</small></span><i class="'+(pr.length?'no':'ok')+'">'+(pr.length?'Breaks a rule':'Fits')+'</i></button>').join('')+
+  '<button class="op" data-a=""><span><strong>Leave open</strong></span></button></div><div class="row"><button id="done">Done</button></div>';
+}
+const reqText=r=>{const n='<strong>'+PM[r.pid].n+'</strong>: ';
+  if(r.t==='off')return n+'time off '+fmt(r.f)+(r.to>r.f?' – '+fmt(r.to):'');
+  if(r.t==='wd')return n+WDL[r.wd]+' off';
+  return n+RT[r.t].toLowerCase()};
+
+function panel(){
+  const el=$('panel');
+  if(st.sel){el.innerHTML=st.role==='sup'?editor():mwSlot();return}
+  if(st.role==='mw'&&st.step!==1)return mwPanel(el);
+  const nx=(n,t)=>'<button class="nx" data-go="'+n+'">'+t+'</button>';
+  if(st.step===0){
+    el.innerHTML='<h2>Sites and shifts</h2><p>Tell the scheduler where midwives work and how many are needed each day. The hospital is always covered first.</p>'+
+    '<div class="site"><div class="top"><strong><span class="sw h"></span>Hospital</strong></div><p class="m" style="margin:4px 0 0;font-size:14px">Day 7a–7p and night 7p–7a, every day</p>'+
+    '<label class="chk"><input type="checkbox" id="short"'+(st.short?' checked':'')+'> Extra short shift Wednesdays 7a–1p</label></div>'+
+    st.sites.map(s=>'<div class="site"><div class="top"><label class="chk"><input type="checkbox" data-on="'+s.id+'"'+(s.on?' checked':'')+'><span><span class="sw '+s.c+'"></span>'+s.n+'</span></label>'+
+      '<div class="step" aria-label="Midwives per day"><button data-per="'+s.id+':-1" aria-label="Fewer midwives"'+(s.per<=1?' disabled':'')+'>−</button><span>'+s.per+' per day</span><button data-per="'+s.id+':1" aria-label="More midwives"'+(s.per>=3?' disabled':'')+'>+</button></div></div>'+
+      '<div class="days">'+WD.map((w,d)=>'<button data-day="'+s.id+':'+d+'" aria-pressed="'+!!s.days[d]+'">'+w+'</button>').join('')+'</div></div>').join('')+
+    (st.sites.length<4?'<div class="row"><button id="addSite">Add a site</button></div>':'')+
+    '<p class="note m">Changing sites clears the built schedule, so build again afterwards.</p>'+nx(1,'Next: staff requests');
+  }else if(st.step===1){
+    el.innerHTML='<h2>Staff requests</h2><p>Each midwife enters her own requests. The scheduler treats them as rules when it fills the months.</p>'+
+    '<label for="rqP">Midwife</label><select id="rqP">'+P.filter(p=>!p.pd&&(st.role==='sup'||p.id===st.me)).map(p=>'<option value="'+p.id+'">'+p.n+'</option>').join('')+'</select>'+
+    '<label for="rqT">Request</label><select id="rqT">'+Object.entries(RT).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>'+
+    '<div id="fOff" class="two"><div><label for="rqF">From</label><input type="date" id="rqF" value="'+iso(7)+'" min="'+iso(0)+'" max="'+iso(st.weeks*7-1)+'"></div><div><label for="rqTo">To</label><input type="date" id="rqTo" value="'+iso(9)+'" min="'+iso(0)+'" max="'+iso(st.weeks*7-1)+'"></div></div>'+
+    '<div id="fWd" hidden><label for="rqW">Which day</label><select id="rqW">'+WDL.map((w,d)=>'<option value="'+d+'">'+w+'</option>').join('')+'</select></div>'+
+    '<div class="row"><button class="pri" id="addRq">Add request</button></div><p id="rqMsg" class="blk" style="margin:0"></p>'+
+    '<h3>Requests on file</h3><div class="rqs">'+(st.reqs.some(r=>st.role==='sup'||r.pid===st.me)?st.reqs.map((r,i)=>(st.role==='mw'&&r.pid!==st.me)?'':'<div class="rq"><span>'+reqText(r)+'</span><button data-rm="'+i+'" aria-label="Remove request">Remove</button></div>').join(''):'<p class="m">None yet.</p>')+'</div>'+
+    (st.role==='sup'?'<p class="note m">Iris W. is per diem: hospital only, up to 2 shifts a week, no Sundays.</p>':'')+
+    (st.built?'<p class="note">Build again to apply any new requests. Until then, shifts that now clash are flagged.</p>':'')+nx(2,'Next: build the schedule');
+  }else if(st.step===2){
+    el.innerHTML='<h2>Build the schedule</h2><p>Sites and requests are in. Pick how far ahead to plan and press one button. It fills the hospital first, then the clinics, week by week, without breaking a rule.</p>'+
+    '<div class="seg" role="group" aria-label="How far ahead">'+[4,8,12].map(n=>'<button data-wks="'+n+'" aria-pressed="'+(st.weeks===n)+'">'+(n/4)+' month'+(n>4?'s':'')+'</button>').join('')+'</div>'+
+    '<div class="row"><button class="pri big" id="fill">'+(st.built?'Build again':'Build '+st.weeks+' weeks')+'</button></div>'+
+    (st.built?'<p class="good" style="margin:0">Filled '+(SL.length-openSlots().length)+' shifts across '+st.weeks+' weeks in '+(st.ms<1?'under a second':st.ms+' ms')+'.</p>'+figs()+'<h3>Shifts left open</h3><p class="m" style="margin:0">Tap one to see why nobody fits, or to fill it by hand.</p>'+openList()
+      :'<p class="m">Each week needs about '+weekNeed()+' h of midwife time. This team can give about '+capacity()+' h when nobody is away.</p>')+
+    (st.built?nx(3,'Next: review and publish'):'');
+  }else{
+    const iss=issues(),list=[];
+    iss.forEach((pr,id)=>list.push('<li><strong>'+PM[st.asg[id]].n+'</strong>, '+lab(SM[id])+': '+pr.join(', ').toLowerCase()+'</li>'));
+    el.innerHTML='<h2>Review and publish</h2>'+(st.built?figs():'<p>Build the schedule first.</p><div class="row"><button data-go="2" class="pri">Go to build</button></div>')+
+    (st.built?'<p>Tap any shift to change it by hand. The scheduler warns you if a change breaks a rule.</p><div class="row"><button id="undo"'+(st.hist.length?'':' disabled')+'>Undo</button></div>'+
+    '<h3>Trade requests</h3>'+(st.trades.length?st.trades.map((t,i)=>'<div class="rq" style="display:block;padding:12px"><p style="margin:0">'+tradeText(t)+'</p>'+(t.status==='pending'?'<div class="row" style="margin-bottom:0"><button class="pri" data-ap="'+i+'">Approve</button><button data-dn="'+i+'">Decline</button></div>':'<p style="margin:6px 0 0" class="'+(t.status==='ok'?'good':'blk')+'">'+t.out+'</p>')+'</div>').join(''):'<p class="m">None yet. Switch to a midwife\'s view above to ask for one.</p>')+
+    '<h3>Rule check</h3>'+(list.length?'<ul>'+list.join('')+'</ul>':'<p class="good">All clear.</p>')+
+    '<h3>Shifts left open</h3>'+openList()+
+    (st.pub?'<p class="msg">Published. In the full app the team is emailed and can trade or pick up open shifts until the swap deadline. This demo sends nothing.</p><div class="row"><button id="unpub">Back to draft</button></div>':'<div class="row"><button class="pri" id="pub">Publish to the team</button></div>')+
+    '<h3>Export</h3><p class="m" style="margin-top:0">The full app exports to Excel, CSV and an Amion-style file. Here is the whole schedule as CSV.</p>'+
+    '<textarea id="csv" rows="6" readonly aria-label="CSV export">'+csv()+'</textarea><div class="row"><button id="cp">Copy CSV</button><span id="cpm" class="m" style="align-self:center"></span></div>':'');
+  }
+}
+const tradeText=t=>{const A='<strong>'+PM[t.a].n+'</strong>',sa=SM[t.sa];if(!sa)return 'A shift that is no longer on the schedule';
+  if(t.t==='pick')return A+' asks to pick up the open '+lab(sa);
+  const B='<strong>'+PM[t.b].n+'</strong>';
+  if(t.t==='give')return A+' asks to give her '+lab(sa)+' to '+B;
+  return A+' and '+B+' ask to trade: '+PM[t.a].n+' takes the '+lab(SM[t.sb])+', '+PM[t.b].n+' takes the '+lab(sa)};
+function tradeTry(t){
+  const a2={...st.asg};
+  if(t.t==='pick'){if(st.asg[t.sa])return {why:'Someone has already taken this shift'};a2[t.sa]=t.a;const pr=check(t.a,SM[t.sa],a2);return pr.length?{why:PM[t.a].n+': '+pr[0].toLowerCase()}:{a2}}
+  if(st.asg[t.sa]!==t.a||(t.sb&&st.asg[t.sb]!==t.b))return {why:'The schedule has changed since this was asked'};
+  a2[t.sa]=t.b;if(t.sb)a2[t.sb]=t.a;
+  const pb=check(t.b,SM[t.sa],a2);if(pb.length)return {why:PM[t.b].n+': '+pb[0].toLowerCase()};
+  if(t.sb){const pa=check(t.a,SM[t.sb],a2);if(pa.length)return {why:PM[t.a].n+': '+pa[0].toLowerCase()}}
+  return {a2};
+}
+function finder(s){
+  const me=st.me,ok=[],no=[];
+  for(const b of P){if(b.id===me)continue;
+    const g={...st.asg,[s.id]:b.id};const gp=check(b.id,s,g);
+    const sw=SL.filter(x=>st.asg[x.id]===b.id&&x.D!==s.D).filter(x=>{const a2={...st.asg,[s.id]:b.id,[x.id]:me};return !check(me,x,a2).length&&!check(b.id,s,a2).length}).sort((x,y)=>Math.abs(x.D-s.D)-Math.abs(y.D-s.D));
+    if(!gp.length||sw.length)ok.push({b,give:!gp.length,sw});else no.push({b,why:gp[0]});
+  }
+  return {ok,no};
+}
+function mwSlot(){
+  const s=SM[st.sel],me=st.me,cur=st.asg[s.id];
+  const head='<h2>'+fmtL(s.D)+'</h2><p class="m">'+TY(s.k).n+' · '+TY(s.k).t.split(',')[0]+' · '+s.h+' h</p>';
+  const back='<div class="row"><button id="done">Back to my schedule</button></div>';
+  const pend=st.trades.find(t=>t.status==='pending'&&t.sa===s.id&&t.a===me);
+  if(pend)return head+'<p><span class="tag p">Waiting for the supervisor</span></p><p>'+tradeText(pend)+'</p>'+back;
+  if(cur===me){
+    const f=finder(s);
+    return head+'<p>Everyone below could take this shift without breaking a rule, theirs or yours, including 36 h rest after a night shift.</p>'+
+    (f.ok.length?f.ok.map(o=>'<div class="tp"><strong>'+o.b.n+'</strong><div class="opts">'+
+      (o.give?'<button class="op" data-tr="'+o.b.id+'|"><span>Give her this shift<small>You don\'t take one back</small></span><i class="ok">Fits</i></button>':'')+
+      o.sw.slice(0,3).map(x=>'<button class="op" data-tr="'+o.b.id+'|'+x.id+'"><span>Trade for her shift<small>'+lab(x)+' '+TY(x.k).t.split(',')[0]+'</small></span><i class="ok">Fits</i></button>').join('')+
+      (o.sw.length>3?'<p class="m" style="font-size:13px;margin:2px 0 0">'+(o.sw.length-3)+' more trades with '+o.b.n+' fit too</p>':'')+'</div></div>').join('')
+    :'<p class="blk">Nobody can take this shift without breaking a rule.</p>')+
+    (f.no.length?'<details><summary>'+f.no.length+' can\'t take it</summary><ul>'+f.no.map(o=>'<li><strong>'+o.b.n+'</strong>: '+o.why.toLowerCase()+'</li>').join('')+'</ul></details>':'')+back;
+  }
+  if(!cur){const pr=check(me,s,{...st.asg,[s.id]:me});
+    return head+'<p class="blk" style="color:var(--or)">This shift is open.</p>'+(pr.length?'<p>You can\'t take it: '+pr.join(', ').toLowerCase()+'.</p>':'<p>It fits your schedule and rules.</p><div class="row"><button class="pri" id="pick">Ask to pick it up</button></div>')+back}
+  return head+'<p>'+PM[cur].n+' works this shift. To trade, tap one of your own shifts and the scheduler shows who you could swap with.</p>'+back;
+}
+function mwPanel(el){
+  const me=st.me,mine=SL.filter(s=>st.asg[s.id]===me).sort((a,b)=>a.s-b.s);
+  const wh=mine.filter(s=>s.w===st.wk).reduce((t,x)=>t+x.h,0);
+  const my=st.trades.filter(t=>t.a===me||t.b===me);
+  if(st.step===11){
+    st.step=1;panel();st.step=11;
+    el.querySelector('h2').textContent='My requests';
+    el.querySelector('p').textContent='Ask for time off or set your standing limits. The supervisor\'s next build follows them.';
+    el.querySelectorAll('.nx').forEach(x=>x.remove());return;
+  }
+  el.innerHTML='<h2>'+PM[me].n+'</h2><p>Tap one of your shifts to see who could trade with you, or tap an open shift to ask for it.</p>'+
+  (st.tmsg?'<p class="good">'+st.tmsg+'</p>':'')+
+  '<div class="figs"><div><b>'+mine.length+'</b>shifts in '+st.weeks+' weeks</div><div><b>'+wh+' h</b>the week of '+fmt(st.wk*7).slice(4)+'</div><div><b>'+openSlots().length+'</b>open shifts</div></div>'+
+  '<h3>My next shifts</h3><div class="openlist">'+mine.slice(0,8).map(s=>'<button data-open="'+s.id+'" style="border-color:var(--line)"><span>'+fmt(s.D)+'</span><small>'+TY(s.k).n+' '+TY(s.k).t.split(',')[0]+'</small></button>').join('')+'</div>'+
+  '<h3>My trade requests</h3>'+(my.length?my.map(t=>'<div class="rq" style="display:block;padding:12px"><span class="tag '+(t.status==='pending'?'p':t.status)+'">'+(t.status==='pending'?'Waiting for the supervisor':t.status==='ok'?'Approved':'Declined')+'</span><p style="margin:6px 0 0">'+tradeText(t)+'</p></div>').join(''):'<p class="m">None yet.</p>');
+}
+function csv(){
+  return ['Date,Shift,Time,Midwife',...SL.filter(s=>st.asg[s.id]).map(s=>[iso(s.D),TY(s.k).n,TY(s.k).t.split(',')[0],PM[st.asg[s.id]].n].join(','))].join('\n');
+}
+function hoursList(){
+  $('hrt').textContent='Hours, week of '+fmt(st.wk*7);
+  $('hl').innerHTML=P.filter(p=>st.role==='sup'||p.id===st.me).map(p=>{
+    const mine=SL.filter(s=>s.w===st.wk&&st.asg[s.id]===p.id),h=mine.reduce((t,x)=>t+x.h,0),over=!p.pd&&h>40;
+    const v=p.pd?mine.length+' shift'+(mine.length===1?'':'s'):h+' h';
+    const off=st.reqs.some(r=>r.pid===p.id&&r.t==='off'&&r.to>=st.wk*7&&r.f<=st.wk*7+6);
+    const sub=off?'Time off this week':p.pd?'Per diem':(st.reqs.filter(r=>r.pid===p.id&&r.t!=='off').map(r=>r.t==='wd'?WDL[r.wd]+' off':RT[r.t]).join(', ')||'Full time');
+    return '<div class="hr"><div><strong>'+p.n+'</strong><small>'+sub+'</small></div><div class="bar"><div class="t"></div><div class="f'+(over?' over':'')+'" style="width:'+Math.min(100,h/48*100)+'%"></div></div><div class="v">'+v+'</div></div>';
+  }).join('');
+}
+function render(){
+  const mw=st.role==='mw',pend=st.trades.filter(t=>t.status==='pending').length;
+  $('as').innerHTML='<span>View as</span><div class="seg" role="group" aria-label="View as"><button data-role="sup" aria-pressed="'+!mw+'">Supervisor</button><button data-role="mw" aria-pressed="'+mw+'">Midwife</button></div>'+
+    (mw?'<select id="me" aria-label="Which midwife">'+P.map(p=>'<option value="'+p.id+'"'+(p.id===st.me?' selected':'')+'>'+p.n+'</option>').join('')+'</select>':'');
+  const steps=mw?[[10,'My schedule'],[11,'My requests']]:[[0,'Sites and shifts'],[1,'Staff requests'],[2,'Build the schedule'],[3,'Review and publish'+(pend?' ('+pend+')':'')]];
+  $('nav').innerHTML=steps.map(([n,t])=>'<button data-go="'+n+'"'+(st.step===n?' aria-current="step"':'')+'>'+t+'</button>').join('');
+  tg();
+  if(st.view==='month')month();else grid();
+  if(st.view==='month')$('strip').innerHTML='';
+  panel();hoursList();
+  if((st.step===1||st.step===11)&&!st.sel)syncForm();
+  window.claude?.hot?.snapshot?.(()=>({...st,hist:[]}));
+}
+function syncForm(){const t=$('rqT');if(!t)return;$('fOff').hidden=t.value!=='off';$('fWd').hidden=t.value!=='wd'}
+const reset=()=>{st.asg={};st.built=false;st.pub=false;st.hist=[];gen()};
+
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(x.id==='rqT')return syncForm();
+  if(x.id==='mine'){st.mine=x.checked;return render()}
+  if(x.id==='me'){st.me=x.value;st.sel=null;st.tmsg='';return render()}
+  if(x.id==='short'){st.short=x.checked;reset();return render()}
+  if(x.dataset.on){st.sites.find(s=>s.id===x.dataset.on).on=x.checked;reset();return render()}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const ds=b.dataset;
+  if(ds.go!==undefined){st.step=+ds.go;st.sel=null;st.tmsg='';return render()}
+  if(ds.role){st.role=ds.role;st.sel=null;st.tmsg='';st.step=ds.role==='mw'?10:2;if(ds.role==='mw'&&!st.built){st.asg=autofill();st.built=true}return render()}
+  if(ds.view){st.view=ds.view;return render()}
+  if(ds.tr){const [b,sb]=ds.tr.split('|');st.trades.push({a:st.me,sa:st.sel,b,sb:sb||null,t:sb?'swap':'give',status:'pending'});st.sel=null;st.tmsg='Request sent to the supervisor. Switch to the supervisor view to approve it.';return render()}
+  if(ds.ap!==undefined){const t=st.trades[+ds.ap],r=tradeTry(t);if(r.a2){save();st.asg=r.a2;t.status='ok';t.out='Approved. The schedule is updated.'}else{t.status='no';t.out="Can't approve: "+r.why.toLowerCase()+'.'}return render()}
+  if(ds.dn!==undefined){const t=st.trades[+ds.dn];t.status='no';t.out='Declined.';return render()}
+  if(ds.wk!==undefined){st.wk=+ds.wk;return render()}
+  if(ds.s){st.sel=st.sel===ds.s?null:ds.s;return render()}
+  if(ds.open){const s=SM[ds.open];st.wk=s.w;st.tmsg='';st.sel=s.id;render();$('panel').scrollIntoView({block:'nearest'});return}
+  if(ds.a!==undefined){save();if(ds.a)st.asg[st.sel]=ds.a;else delete st.asg[st.sel];st.sel=null;st.pub=false;return render()}
+  if(ds.wks){st.weeks=+ds.wks;reset();return render()}
+  if(ds.day){const [id,d]=ds.day.split(':');const s=st.sites.find(x=>x.id===id);s.days[+d]=s.days[+d]?0:1;reset();return render()}
+  if(ds.per){const [id,n]=ds.per.split(':');const s=st.sites.find(x=>x.id===id);s.per=Math.max(1,Math.min(3,s.per+(+n)));reset();return render()}
+  if(ds.rm!==undefined){st.reqs.splice(+ds.rm,1);return render()}
+  switch(b.id){
+    case 'prev':st.wk=Math.max(0,st.view==='month'?Math.floor(st.wk/4)*4-4:st.wk-1);return render();
+    case 'next':st.wk=Math.min(st.weeks-1,st.view==='month'?Math.floor(st.wk/4)*4+4:st.wk+1);return render();
+    case 'pick':st.trades.push({a:st.me,sa:st.sel,b:null,sb:null,t:'pick',status:'pending'});st.sel=null;st.tmsg='Request sent to the supervisor.';return render();
+    case 'fill':{const t=performance.now();st.trades=[];st.asg=autofill();st.ms=Math.round(performance.now()-t);st.built=true;st.pub=false;st.hist=[];st.sel=null;return render()}
+    case 'done':st.sel=null;return render();
+    case 'undo':{const h=st.hist.pop();if(h)st.asg=JSON.parse(h);return render()}
+    case 'pub':st.pub=true;return render();
+    case 'unpub':st.pub=false;return render();
+    case 'addSite':st.sites.push({id:'S',n:'Clinic South',c:'s',days:[1,0,1,0,0,0,0],per:1,on:true});reset();return render();
+    case 'addRq':{
+      const r={pid:$('rqP').value,t:$('rqT').value};
+      if(r.t==='off'){r.f=fromIso($('rqF').value);r.to=fromIso($('rqTo').value);if(!(r.f>=0&&r.to>=r.f)){$('rqMsg').textContent='Pick a start date and an end date on or after it.';return}}
+      if(r.t==='wd')r.wd=+$('rqW').value;
+      st.reqs.push(r);return render();
+    }
+    case 'cp':{const t=$('csv');navigator.clipboard.writeText(t.value).then(()=>{$('cpm').textContent='Copied'},()=>{t.select();$('cpm').textContent='Selected, press copy'});return}
+  }
+});
+
+const start=d=>{if(d&&d.sites)st={...fresh(),...d,hist:[]};gen();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

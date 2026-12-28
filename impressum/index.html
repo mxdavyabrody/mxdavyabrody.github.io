@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum and contact | Davya Brody</title>
+<meta name="description" content="Website owner information and a contact form for Davya Brody.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fff;color:#222;font:400 17px/1.6 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px max(4vw,20px) 64px}
+h1,h2{font-family:Montserrat,Inter,sans-serif;font-weight:700;margin:0;line-height:1.2}h1{font-size:clamp(34px,6vw,48px);margin-top:26px}h2{font-size:21px;margin-top:36px}
+p{margin:8px 0 0;max-width:62ch}main a{color:#007578;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #222;outline-offset:3px}
+main .bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;color:inherit;text-decoration:none}.bk:hover{text-decoration:underline}
+form{margin-top:14px;display:grid;gap:16px}label{font-weight:600;font-size:16px;display:grid;gap:6px}
+input,textarea{font:400 17px/1.5 Inter,system-ui,sans-serif;color:#222;width:100%;padding:11px 14px;border:1.5px solid #77707c;border-radius:10px;background:#fff}textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #35aea7;outline-offset:1px;border-color:#007578}
+button{justify-self:start;font:600 17px Inter,system-ui,sans-serif;min-height:50px;padding:0 28px;border:0;border-radius:26px;background:#33283a;color:#fff;cursor:pointer}
+.fine{font-size:14.5px;color:#5c5c5c}.note{margin-top:16px;padding:14px 18px;border-radius:10px;background:#def3ef;font-weight:600}
+@media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:599px){.two{display:grid;gap:16px}}
+</style>
+</head>
+<body>
+<main>
+<a class="bk" href="../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Back to home page</a>
+<h1>Impressum</h1>
+<h2>Website owner</h2>
+<p>Davya Brody<br>11365 SW Mountain Ash Circle<br>Port St. Lucie, FL 34987<br>USA</p>
+<p>Email: <a href="mailto:davya.brody@gmail.com">davya.brody@gmail.com</a></p>
+<h2>Professional titles</h2>
+<p>CNM, ANP-BC and RN are professional credentials awarded in the United States. No midwifery, nursing or medical services are offered through this website.</p>
+<h2 id="contact">Contact me</h2>
+<p class="note" id="sent" role="status" hidden>Thank you. Your message has been sent.</p>
+<form action="https://formsubmit.co/davya.brody@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Message from your website">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="">
+<div class="two"><label>Your name<input name="name" autocomplete="name" required></label>
+<label>Your email<input type="email" name="email" autocomplete="email" required></label></div>
+<label>Your message<textarea name="message" required></textarea></label>
+<button type="submit">Send message</button>
+<p class="fine">Your message is delivered to my email by an outside service, FormSubmit. Please don’t include health information. <a href="../privacy/index.html">Privacy notice</a></p>
+</form>
+<p class="note" id="off" role="status" hidden>The form starts working once the website is online. For now, please email davya.brody@gmail.com.</p>
+</main>
+<script>
+(() => {
+  const f = document.querySelector('form'), web = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname);
+  // After sending, FormSubmit brings the visitor back here and the thank-you line shows.
+  f._next.value = location.href.split('#')[0] + '#sent';
+  const show = () => { if (location.hash === '#sent') { document.getElementById('sent').hidden = false; f.hidden = true; document.getElementById('contact').scrollIntoView(); } };
+  show(); addEventListener('hashchange', show);
+  // The form cannot send from a private preview or from a file on the computer.
+  f.addEventListener('submit', (e) => { if (!web) { e.preventDefault(); document.getElementById('off').hidden = false; } });
+})();
+</script>
+</body>
+</html>

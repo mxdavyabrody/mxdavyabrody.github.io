@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fertile window slider</title>
+<meta name="description" content="An interactive fertile window explainer. It opens with an instructional video, then the slider. Slide through an example menstrual cycle day by day to see what cervical mucus (Sensiplan grades) and a wearable's temperature each show, and whether the window is before, open, closing or closed.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04182f);--ink:light-dark(#06295a,#e6f2ff);--navy:light-dark(#002f6c,#0a2a55);--teal:light-dark(#0b8f87,#3fd6c8);--mint:light-dark(#d3f5ec,#0c3b45);--blue:light-dark(#dceafe,#12305c);--win:light-dark(#c4f0c0,#1d5a43);--rose:light-dark(#c2426a,#ff8fae);--temp:light-dark(#06295a,#a9cdff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:24px max(16px,calc(50vw - 540px))}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.08}h2{font-size:21px;line-height:1.2}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main,#ins{scroll-margin-top:56px}</style></head><body>
+
+<style>
+header{background:var(--navy);color:#fff}header p{margin-top:6px;max-width:none}
+#now{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;min-height:92px;align-content:start}
+@media(max-width:560px){#now{min-height:176px}}
+#dayT{font-size:44px;font-weight:700;line-height:1}#phase{font-size:26px;font-weight:700;color:var(--teal);line-height:1.15}#gist{flex-basis:100%}
+#chart{display:block;width:100%;height:270px;touch-action:pan-y;cursor:ew-resize}#chart text{font:500 14px "Fira Sans",sans-serif;fill:var(--ink)}
+.ctl{display:flex;gap:10px;align-items:center}
+.ctl button,.len button{min-height:44px;min-width:44px;border:2px solid var(--teal);border-radius:22px;background:none;color:var(--ink);font:500 16px "Fira Sans",sans-serif;padding:0 14px;cursor:pointer}
+.len button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.len{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab;display:block}
+input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--track)}
+input::-moz-range-track{height:10px;border-radius:5px;background:var(--track)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:var(--teal);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--teal)}
+input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--teal);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+</style>
+<style>
+.back{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--blue);padding-block:4px}
+.back a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:500;text-decoration:none}
+.back a:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+<div class="band back"><a href="../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Back to home page</a></div>
+<header class="band"><h1>Where am I in the fertile window?</h1><p style="font-size:20px;font-weight:500">This is an interactive tool to help demonstrate how the window of conception changes with changing cycles.</p><p>It explains how the combination of mucus and temperature (Sensiplan) is used to predict the window of fertility more accurately.</p><p>Slide through an example cycle. Mucus signals that the window is opening. Temperature confirms that it has closed.</p></header>
+<main>
+<style>
+:root{--mt:#0b7f78;--tt:light-dark(#06295a,#3d6fb0)}
+#ins h2{font-size:26px}#ins h2:focus{outline:none}#ins .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}#ins{padding-top:16px;padding-bottom:20px}#ins .top b{font-size:21px}
+.st{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 32px;align-items:center;min-height:312px}.st[hidden]{display:none}
+.st svg{width:100%;height:auto;max-height:312px;display:block;background:var(--mint);border-radius:24px}.st svg text{font:500 16px "Fira Sans",sans-serif;fill:var(--ink)}.st svg .big{font:700 31px "Fira Sans",sans-serif;fill:#fff}
+.st p{margin-top:10px;animation:up .6s .35s both}.st p+p{animation-delay:.8s}.st h2{animation:up .5s both}
+.pl{min-height:46px;border:2px solid var(--teal);border-radius:23px;background:none;color:var(--ink);font:500 17px "Fira Sans",sans-serif;padding:0 20px;cursor:pointer}.pl.go{background:var(--navy);border-color:var(--navy);color:#fff}.pl:disabled{opacity:.4;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.dots{display:flex;gap:8px;margin-inline:8px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--teal)}.dots i.on{background:var(--teal)}
+.safe{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;background:var(--mint);padding-block:14px!important}.safe p{flex:1 1 340px}
+.st .key{margin-top:14px;font-size:18px;line-height:1.6;animation:keyin .7s 1.2s cubic-bezier(.3,.9,.3,1.3) both,glow 1s 3.9s ease-in-out 3}.key span{background:linear-gradient(var(--win),var(--win)) 0 50%/100% 100% no-repeat;padding:3px 5px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:sweep 1.8s 1.9s ease-out both}
+@keyframes keyin{from{opacity:0;transform:translateX(46px)}}@keyframes sweep{from{background-size:0 100%}to{background-size:100% 100%}}@keyframes glow{50%{transform:scale(1.035)}}
+#tool.in{animation:up .7s both}
+.pop,.gx,.big,.zz text{transform-box:fill-box;transform-origin:center}.gx{transform-origin:left}
+.pop{animation:pop .5s both}.fade{animation:fade .6s both}.gx{animation:gx .8s both}.line{stroke-dasharray:1;animation:line 2s .1s linear both}
+.zz{opacity:0;animation:zz 1.5s both}.night0{opacity:0;animation:zz 2s both}.sun{animation:sun 2s .2s ease-out both}.shut{opacity:0;animation:zz 2.1s both}.open{animation:fade .2s 2s both}.mh{transform-box:view-box;transform-origin:66px 66px;transform:rotate(180deg);animation:mh 1.8s .2s both}.ping{opacity:0;transform-box:fill-box;transform-origin:center;animation:ping 1.4s .3s 5}.merc{transform-box:fill-box;transform-origin:bottom;animation:gy 1s 2.6s both}.n1{animation:n1 1s 2.8s both;opacity:0}.n2{animation:fade .3s 3.7s both}
+.night{animation:pop .3s both,merge .8s 2.3s ease-in both}.ghost{opacity:.3;animation:gh .5s 2.3s both}@keyframes gh{from{opacity:0}}.pulse{animation:pulse 1s 4 alternate}.wob{animation:wob 2.4s 2.4s ease-in-out infinite alternate}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes pop{from{opacity:0;transform:scale(0)}65%{transform:scale(1.25)}}@keyframes fade{from{opacity:0}}@keyframes gx{from{transform:scaleX(0)}}@keyframes line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes zz{0%,60%{opacity:1}100%{opacity:0}}@keyframes sun{from{transform:translateY(62px)}}@keyframes mh{from{transform:rotate(0)}}@keyframes ping{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.9)}}@keyframes gy{from{transform:scaleY(.1)}}@keyframes n1{0%,85%{opacity:1}100%{opacity:0}}@keyframes merge{to{transform:translate(var(--dx),var(--dy));opacity:0}}@keyframes pulse{to{opacity:.35}}@keyframes wob{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0}.dots{order:-1;flex-basis:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){.zz,.n1,.night{opacity:0}}
+</style>
+<style>
+#film{padding-block:14px 24px}#film[hidden]{display:none}#film video{display:block;width:min(100%,max(300px,calc((100vh - 356px)*16/9)));aspect-ratio:16/9;margin-inline:auto;border-radius:20px;background:#002f6c}
+#film .bar{justify-content:center}a.pl{display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}.pl:hover{background:var(--mint)}.pl.go:hover{background:var(--navy);text-decoration:underline}.pl:focus-visible{outline:3px solid var(--teal);outline-offset:3px}#film .err{text-align:center;margin-top:10px}.safe span{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){#film .bar .pl{flex:1 1 100%;justify-content:center}}
+</style>
+<section class="band" id="film" aria-label="Instructional video">
+<video id="vd" src="../videos/sensiplan.mp4" poster="video-poster.jpg" controls playsinline preload="metadata" aria-label="Instructional video, two minutes, music and on-screen text. The same instructions are in Read the steps instead."></video>
+<p class="err" id="verr" hidden>The video did not load. You can read the steps or go right to the slider.</p>
+<div class="bar"><button class="pl go" id="vgo">Go right to the slider</button><button class="pl" id="vend">Skip to the end</button><button class="pl" id="vread">Read the steps instead</button><a class="pl" href="../index.html">Back to home page</a></div>
+</section>
+<section class="band" id="ins" aria-label="Instructions" hidden>
+<div class="top"><b>Before you use the slider</b><button class="pl" id="skip">Skip to the slider</button></div>
+<article class="st"><svg viewBox="0 0 480 290" role="img" aria-label="Three example cycles with the fertile window in a different place in each"><text x="28" y="86" text-anchor="start" >Cycle 1</text><path d="M100 80H452" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect class="gx" style="animation-delay:0.3s;" x="170" y="60" width="128" height="40" rx="10" fill="var(--win)" stroke="var(--teal)" stroke-width="2"/><circle class="pop" style="animation-delay:0.9s;" cx="262" cy="80" r="10" fill="var(--teal)"/><text x="28" y="164" text-anchor="start" >Cycle 2</text><path d="M100 158H452" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect class="gx" style="animation-delay:1.2s;" x="120" y="138" width="128" height="40" rx="10" fill="var(--win)" stroke="var(--teal)" stroke-width="2"/><circle class="pop" style="animation-delay:1.8s;" cx="212" cy="158" r="10" fill="var(--teal)"/><text x="28" y="242" text-anchor="start" >Cycle 3</text><path d="M100 236H452" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect class="gx" style="animation-delay:2.1s;" x="270" y="216" width="128" height="40" rx="10" fill="var(--win)" stroke="var(--teal)" stroke-width="2"/><circle class="pop" style="animation-delay:2.7s;" cx="362" cy="236" r="10" fill="var(--teal)"/><g class="fade" style="animation-delay:1.2s;"><text x="262" y="44" text-anchor="middle" >ovulation</text><path d="M262 49V66" stroke="var(--teal)" stroke-width="2"/></g></svg><div><h2 tabindex="-1">This is a teaching example, not your cycle</h2><p>It can't tell you whether you are fertile today, so don't use it as birth control. Ovulation can move from cycle to cycle. <strong><em>To use Sensiplan, learn it with a trained instructor.</em></strong></p></div></article>
+<article class="st" hidden><svg viewBox="0 0 480 290" role="img" aria-label="A woman wearing a watch, waking up in bed at 6:30 in the morning as the sun rises. A thermometer above her head shows 36.45 degrees Celsius"><clipPath id="wcl"><rect x="366" y="26" width="92" height="96" rx="8"/></clipPath>
+<g clip-path="url(#wcl)"><rect x="366" y="26" width="92" height="96" fill="#bfe0ff"/><rect class="night0" x="366" y="26" width="92" height="96" fill="#0a2a55"/><g class="sun"><circle cx="412" cy="84" r="19" fill="#ffc658"/><g stroke="#ffc658" stroke-width="4" stroke-linecap="round"><path d="M412 57V50M439 84H446M385 84H378M431 65l5-5M393 65l-5-5"/></g></g><path d="M366 106Q390 92 414 104T458 100V122H366Z" fill="var(--teal)"/></g>
+<rect x="366" y="26" width="92" height="96" rx="8" fill="none" stroke="var(--ink)" stroke-width="5"/><path d="M412 28V120M368 74H456" stroke="var(--ink)" stroke-width="3"/>
+<g transform="translate(269 12) scale(.85)"><circle cx="66" cy="66" r="32" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><path d="M66 42V47M66 85V90M42 66H47M85 66H90" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><path d="M66 66L62.500 81" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path class="mh" d="M66 66V46" stroke="var(--ink)" stroke-width="3.500" stroke-linecap="round"/><circle cx="66" cy="66" r="3.500" fill="var(--rose)"/><g class="fade" style="animation-delay:1.8s;"><text x="66" y="118" text-anchor="middle" >6:30 am</text></g></g>
+<path d="M44 262V152M440 262V196" stroke="var(--navy)" stroke-width="12" stroke-linecap="round"/><rect x="48" y="214" width="388" height="32" rx="10" fill="var(--blue)"/><path d="M56 214Q50 176 76 172H134Q152 174 150 214Z" fill="#fff" stroke="var(--teal)" stroke-width="2"/>
+<g transform="translate(116 180) rotate(-90)"><path d="M-27 4C-31 -34 31 -34 27 4C28 24 34 36 27 54C20 60 12 52 12 40H-12C-12 54 -22 60 -29 52C-35 36 -28 22 -27 4Z" fill="#5a3426"/><path d="M-8 14H8V36H-8Z" fill="#e8b999"/><path d="M-12 32Q0 44 12 32C24 34 32 40 32 54C32 74 24 82 23 100L30 140H-30L-23 100C-24 82 -32 74 -32 54C-32 40 -24 34 -12 32Z" fill="var(--rose)"/><path d="M-12 32Q0 46 12 32L8 28H-8Z" fill="#f3cdb3"/><ellipse cy="0" rx="19" ry="22" fill="#f3cdb3"/><path d="M-20 0C-20 -30 20 -30 20 0C14 -8 8 -14 2 -15C-4 -8 -12 -4 -20 0Z" fill="#5a3426"/><g fill="none" stroke="#06295a" stroke-width="2.500" stroke-linecap="round"><g class="shut"><path d="M-12 2q4 3 8 0M4 2q4 3 8 0"/></g><path d="M-5 12q5 4 10 0"/></g><g class="open" fill="#06295a"><circle cx="-8" cy="1" r="2.600"/><circle cx="8" cy="1" r="2.600"/></g></g>
+<path d="M204 246C196 214 200 178 212 162C232 142 262 136 288 146C324 160 352 170 392 170C424 170 434 188 434 216V246Z" fill="var(--teal)"/><path d="M204 246C196 214 200 178 212 162C222 158 226 162 224 172C216 196 216 222 222 246Z" fill="var(--bg)" opacity=".9"/><path d="M268 158Q318 184 396 184" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".45"/>
+<path d="M170 164Q208 172 200 192" fill="none" stroke="var(--rose)" stroke-width="17" stroke-linecap="round"/><path d="M198 194Q184 204 160 199" fill="none" stroke="#f3cdb3" stroke-width="11" stroke-linecap="round"/><g transform="translate(176 201) rotate(4)"><circle class="ping" r="13" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M-5 -10H5V10H-5Z" fill="#30343c"/><rect x="-9" y="-8" width="18" height="16" rx="5" fill="#14181f" stroke="#fff" stroke-width="1.500"/><path d="M-6 0h3l2-4 3 8 2-4h2" fill="none" stroke="#6fe6da" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="zz"><text x="140" y="136" text-anchor="middle" style="font-size:22px">z</text><text x="160" y="114" text-anchor="middle" style="font-size:28px">z</text><text x="184" y="88" text-anchor="middle" style="font-size:34px">z</text></g>
+<g class="pop" style="animation-delay:2.2s;"><g transform="translate(180 88) rotate(-10)"><path d="M-92 0H-134" stroke="#9fb0c4" stroke-width="14" stroke-linecap="round"/><path d="M-98 -15L-74 -31H78A31 31 0 0 1 78 31H-74L-98 15Z" fill="#fff" stroke="var(--teal)" stroke-width="4" stroke-linejoin="round"/><rect x="-70" y="-22" width="136" height="44" rx="9" fill="var(--navy)"/><circle cx="86" cy="0" r="10" fill="var(--teal)"/><text x="-2" y="11" text-anchor="middle" class="big n1">36.10 °C</text><text x="-2" y="11" text-anchor="middle" class="big n2">36.45 °C</text></g></g></svg><div><h2 tabindex="-1">Getting an accurate basal temperature</h2><p>Use a basal thermometer that reads to two decimal places, such as 36.45 °C. Measure as soon as you wake, before you get up, talk or move around. Use the same place for the whole cycle: mouth, vagina or rectum. Note anything that could raise it, such as fever, alcohol, a short night or measuring later than usual.</p></div></article>
+<article class="st" hidden><svg viewBox="0 0 480 290" role="img" aria-label="A watch takes many readings overnight, combines them into one value and compares it with a baseline"><path d="M42 82h40l5 26H37zM37 188h50l-5 26H42z" fill="#30343c"/><rect x="24" y="106" width="76" height="84" rx="20" fill="#14181f" stroke="#596070" stroke-width="3"/><path class="pulse" d="M38 150h12l6-16 10 30 6-14h14" fill="none" stroke="#6fe6da" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="64" text-anchor="middle" >Many readings a night</text><g class="ghost"><circle cx="128" cy="137" r="4.500" fill="var(--teal)"/><circle cx="136" cy="164" r="4.500" fill="var(--teal)"/><circle cx="144" cy="148" r="4.500" fill="var(--teal)"/><circle cx="152" cy="123" r="4.500" fill="var(--teal)"/><circle cx="160" cy="119" r="4.500" fill="var(--teal)"/><circle cx="168" cy="153" r="4.500" fill="var(--teal)"/><circle cx="176" cy="136" r="4.500" fill="var(--teal)"/><circle cx="184" cy="166" r="4.500" fill="var(--teal)"/><circle cx="192" cy="132" r="4.500" fill="var(--teal)"/><circle cx="200" cy="152" r="4.500" fill="var(--teal)"/><circle cx="208" cy="135" r="4.500" fill="var(--teal)"/><circle cx="216" cy="129" r="4.500" fill="var(--teal)"/><circle cx="224" cy="124" r="4.500" fill="var(--teal)"/><circle cx="232" cy="131" r="4.500" fill="var(--teal)"/><circle cx="240" cy="177" r="4.500" fill="var(--teal)"/><circle cx="248" cy="171" r="4.500" fill="var(--teal)"/><circle cx="256" cy="169" r="4.500" fill="var(--teal)"/><circle cx="264" cy="169" r="4.500" fill="var(--teal)"/></g><circle class="night" style="animation-delay:0.3s;--dx:172px;--dy:-41px" cx="128" cy="137" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.39s;--dx:164px;--dy:-32px" cx="136" cy="164" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.48s;--dx:156px;--dy:-51px" cx="144" cy="148" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.5700000000000001s;--dx:148px;--dy:-35px" cx="152" cy="123" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.6599999999999999s;--dx:140px;--dy:-30px" cx="160" cy="119" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.75s;--dx:132px;--dy:-51px" cx="168" cy="153" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.8400000000000001s;--dx:124px;--dy:-84px" cx="176" cy="136" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:0.9299999999999999s;--dx:116px;--dy:-77px" cx="184" cy="166" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.02s;--dx:108px;--dy:-29px" cx="192" cy="132" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.1099999999999999s;--dx:100px;--dy:-59px" cx="200" cy="152" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.2s;--dx:92px;--dy:-49px" cx="208" cy="135" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.29s;--dx:84px;--dy:-75px" cx="216" cy="129" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.3800000000000001s;--dx:76px;--dy:-78px" cx="224" cy="124" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.47s;--dx:68px;--dy:-42px" cx="232" cy="131" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.56s;--dx:60px;--dy:-86px" cx="240" cy="177" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.65s;--dx:52px;--dy:-27px" cx="248" cy="171" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.74s;--dx:44px;--dy:-67px" cx="256" cy="169" r="4.500" fill="var(--teal)"/><circle class="night" style="animation-delay:1.83s;--dx:36px;--dy:-42px" cx="264" cy="169" r="4.500" fill="var(--teal)"/>
+<circle class="pop" style="animation-delay:3.1s;" cx="300" cy="92" r="13" fill="var(--teal)"/><g class="fade" style="animation-delay:3.1s;"><text x="322" y="97" text-anchor="start" >One value</text></g>
+<g class="fade" style="animation-delay:4s;"><path d="M326 232H450M326 232V146" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><path d="M326 200H450" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 5"/><text x="388" y="258" text-anchor="middle" >Your own baseline</text></g><circle class="pop" style="animation-delay:4.3s;" cx="338" cy="206" r="6" fill="var(--temp)"/><circle class="pop" style="animation-delay:4.52s;" cx="354" cy="212" r="6" fill="var(--temp)"/><circle class="pop" style="animation-delay:4.74s;" cx="370" cy="204" r="6" fill="var(--temp)"/><circle class="pop" style="animation-delay:4.96s;" cx="386" cy="210" r="6" fill="var(--temp)"/><circle class="pop" style="animation-delay:5.18s;" cx="402" cy="170" r="6" fill="var(--temp)"/><circle class="pop" style="animation-delay:5.4s;" cx="418" cy="160" r="6" fill="var(--temp)"/><circle class="pop" style="animation-delay:5.62s;" cx="434" cy="164" r="6" fill="var(--temp)"/></svg><div><h2 tabindex="-1">How wearables work it out</h2><p>A wearable reads the temperature of your skin, usually at the wrist or finger, many times while you sleep. Software combines those readings into one value for the night, compares it with your own baseline and looks for a rise that lasts. Some apps then project that onto a basal temperature scale.</p></div></article>
+<article class="st" hidden><svg viewBox="0 0 480 290" role="img" aria-label="A basal temperature line with exact points, next to a wide wearable range"><path class="line" pathLength="1" d="M60 196 L96 202 L132 192 L168 200 L204 194 L240 200 L276 168 L312 138 L348 130 L384 136 L420 128" fill="none" stroke="var(--temp)" stroke-width="4" stroke-linejoin="round"/><circle class="pop" style="animation-delay:0.2s;" cx="60" cy="196" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:0.36s;" cx="96" cy="202" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:0.52s;" cx="132" cy="192" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:0.6799999999999999s;" cx="168" cy="200" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:0.8400000000000001s;" cx="204" cy="194" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:1.0s;" cx="240" cy="200" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:1.16s;" cx="276" cy="168" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:1.32s;" cx="312" cy="138" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:1.48s;" cx="348" cy="130" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:1.64s;" cx="384" cy="136" r="6.500" fill="var(--temp)"/><circle class="pop" style="animation-delay:1.8s;" cx="420" cy="128" r="6.500" fill="var(--temp)"/><g class="fade" style="animation-delay:2.2s;"><path class="wob" d="M60 196 L96 202 L132 192 L168 200 L204 194 L240 200 L276 168 L312 138 L348 130 L384 136 L420 128" fill="none" stroke="var(--teal)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" opacity=".28"/><text x="396" y="70" text-anchor="end" style="fill:var(--teal)">Wearable: a likely range</text></g><text x="60" y="262" text-anchor="start" >Basal reading: one measured value</text></svg><div><h2 tabindex="-1">An estimate, not an exact match</h2><p>Projecting a wearable reading to a basal temperature is an estimation. It is not exact. Your room, your bedding and the device itself can shift skin temperature, and each company uses its own formula. In <a href="https://pubmed.ncbi.nlm.nih.gov/34100763/" target="_blank" rel="noopener" style="color:inherit">a study of 57 women</a>, wrist temperature detected ovulation more often than oral basal temperature, but also gave more false positives (8.8% compared with 3.6%).</p><p class="key"><strong><em><span>The temperatures in this example are basal readings. Sensiplan’s rules were written for basal temperature, not wearable data.</span></em></strong></p></div></article>
+<article class="st" hidden><svg viewBox="0 0 480 290" role="img" aria-label="Three days counted after the best-quality mucus, then three higher temperatures, and the window closes"><rect class="gx" style="animation-delay:0.1s;" x="26" y="56" width="360" height="188" fill="var(--win)"/><path d="M26 244H462" stroke="var(--ink)" stroke-width="2"/><path d="M44 196C62.0 196 62.0 166 80 166C98.0 166 98.0 140 116 140C134.0 140 134.0 92 152 92C170.0 92 170.0 86 188 86C206.0 86 206.0 90 224 90C242.0 90 242.0 142 260 142C278.0 142 278.0 190 296 190C314.0 190 314.0 222 332 222C350.0 222 350.0 226 368 226C386.0 226 386.0 226 404 226C422.0 226 422.0 226 440 226" fill="none" stroke="var(--teal)" stroke-width="4"/><path d="M44 214C62.0 214 62.0 220 80 220C98.0 220 98.0 210 116 210C134.0 210 134.0 216 152 216C170.0 216 170.0 219 188 219C206.0 219 206.0 211 224 211C242.0 211 242.0 216 260 216C278.0 216 278.0 178 296 178C314.0 178 314.0 160 332 160C350.0 160 350.0 148 368 148C386.0 148 386.0 142 404 142C422.0 142 422.0 146 440 146" fill="none" stroke="var(--temp)" stroke-width="4"/>
+<text x="188" y="78" text-anchor="middle" style="fill:var(--teal)">Best-quality mucus</text><g class="pop" style="animation-delay:1.0s;"><circle cx="260" cy="142" r="13" fill="var(--mt)"/><text x="260" y="147" text-anchor="middle" style="fill:#fff;font-weight:700">1</text></g><g class="pop" style="animation-delay:1.6s;"><circle cx="296" cy="190" r="13" fill="var(--mt)"/><text x="296" y="195" text-anchor="middle" style="fill:#fff;font-weight:700">2</text></g><g class="pop" style="animation-delay:2.2s;"><circle cx="332" cy="216" r="13" fill="var(--mt)"/><text x="332" y="221" text-anchor="middle" style="fill:#fff;font-weight:700">3</text></g><g class="pop" style="animation-delay:3.1s;"><circle cx="296" cy="154" r="13" fill="var(--tt)"/><text x="296" y="159" text-anchor="middle" style="fill:#fff;font-weight:700">1</text></g><g class="pop" style="animation-delay:3.7s;"><circle cx="332" cy="138" r="13" fill="var(--tt)"/><text x="332" y="143" text-anchor="middle" style="fill:#fff;font-weight:700">2</text></g><g class="pop" style="animation-delay:4.3s;"><circle cx="368" cy="126" r="13" fill="var(--tt)"/><text x="368" y="131" text-anchor="middle" style="fill:#fff;font-weight:700">3</text></g>
+<g class="fade" style="animation-delay:5.1s;"><path d="M386 40V244" stroke="var(--teal)" stroke-width="3" stroke-dasharray="6 6"/><text x="390" y="30" text-anchor="middle" >Closes this evening</text></g><g class="pop" style="animation-delay:5.4s;"><circle cx="438" cy="92" r="20" fill="var(--teal)"/><path d="M428 92l7 8 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div><h2 tabindex="-1">How the example closes the window</h2><p>On the evening of the third higher temperature or the third day after the last day of best-quality mucus, whichever comes later. The third reading is at least 0.2 °C above the six readings before the rise.</p></div></article>
+<div class="bar"><button class="pl" id="bk">Back</button><button class="pl go" id="nx">Next</button><span class="dots" id="dots" role="img"></span></div>
+</section>
+<div id="tool" hidden>
+<div class="band safe"><p><b>A teaching example, not birth control.</b> <strong><em>To use Sensiplan, learn it with a trained instructor.</em></strong></p><span><button class="pl" id="vagain">Watch the video again</button><button class="pl" id="again">Read the steps</button></span></div>
+<section class="band" style="padding-bottom:16px">
+<div id="now" aria-live="polite"><span id="dayT"></span><span id="phase"></span><p id="gist"></p></div>
+<svg id="chart" role="img" aria-label="Example cycle: mucus rises before ovulation, temperature rises after it"></svg>
+<input type="range" id="day" min="1" max="28" value="9" aria-label="Cycle day">
+<div class="ctl"><button id="prev">Day before</button><button id="next">Day after</button></div>
+<div class="len" role="group" aria-label="Example cycle length"><span>Example cycle length:</span><span id="lens" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+</section>
+
+<style>
+.sig{border-radius:24px;padding:20px;display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center}
+.sig svg{width:112px;height:112px;display:block}.sig strong{display:block;font-size:20px;line-height:1.25;margin:6px 0 4px}
+</style>
+<section class="band two" style="padding-top:8px">
+<div class="sig" style="background:var(--mint)"><svg id="lens-art" viewBox="0 0 112 112" aria-hidden="true"></svg><div><h2>Mucus says</h2><strong id="mT"></strong><p id="mP"></p></div></div>
+<div class="sig" style="background:var(--blue)"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M36 4h40l4 24H32zM32 84h48l-4 24H36z" fill="#30343c"/><rect x="20" y="20" width="72" height="72" rx="18" fill="#14181f" stroke="#596070" stroke-width="3"/><rect x="92" y="46" width="5" height="16" rx="2" fill="#596070"/><text id="wT" x="56" y="55" text-anchor="middle" fill="#fff" style="font:700 19px 'Fira Sans',sans-serif"></text><text id="wS" x="56" y="75" text-anchor="middle" fill="#6fe6da" style="font:500 13px 'Fira Sans',sans-serif"></text></svg><div><h2>Wearable says</h2><strong id="tT"></strong><p id="tP"></p></div></div>
+</section>
+
+<style>.mean>div{border-top:3px solid var(--teal);padding-top:12px;min-height:132px}.mean p{margin-top:6px}</style>
+<section class="band two mean" aria-label="What this day means">
+<div><h2>If you're trying to conceive</h2><p id="con"></p></div>
+<div><h2>If you're avoiding pregnancy</h2><p id="avo"></p></div>
+</section>
+
+<style>.hyp{background:var(--mint)}.hyp p{font-size:20px;line-height:1.4;margin-top:8px;max-width:60ch}</style>
+<section class="band hyp"><h2>My hypothesis</h2><p>Together, a mucus grade and a validated wearable temperature may help identify the fertile window with greater confidence. <b>That still needs to be studied.</b></p></section>
+
+<section class="band"><p>By Davya Brody, CNM, ANP-BC, RN, MS</p></section>
+</div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let L=28,d=9;
+const ov=()=>L-14, open=()=>Math.max(6,ov()-7), close=()=>ov()+3;
+const grade=n=>{const o=n-ov();if(n<6)return'p';if(n<open())return n%2?'0':'t';if(o<=-6)return'f';if(o<=-4)return'S';if(o<=-1)return'S+';if(o===0)return'S';if(o===1)return'f';return o===2?'0':'t'};
+const lev={p:.05,t:.05,0:.08,f:.32,S:.66,'S+':1};
+const lo=[36.4,36.45,36.35,36.4,36.4,36.35,36.45],hi=[36.7,36.75,36.7,36.75,36.8,36.75,36.7];
+const temp=n=>{const o=n-ov();return o<=0?lo[n%7]:o===1?36.55:o===2?36.65:o===3?36.7:n===L?36.6:hi[o%7]};
+const M={p:['Hard to read','Bleeding hides mucus during a period.'],
+t:['Dry (t)','Dry feeling, nothing to see.'],
+0:['Nothing noticed (∅)','No particular feeling, nothing to see.'],
+f:['Moist (f)','It feels moist, but there is nothing to see yet.'],
+S:['Creamy (S)','Whitish, creamy or sticky mucus.'],
+'S+':['Clear and stretchy (S+)','Clear, stretchy mucus, or a wet, slippery feeling even with nothing to see.']};
+const skin='<circle cx="56" cy="56" r="53" fill="#f3cdb3"/>',ring='<circle cx="56" cy="56" r="53" fill="none" stroke="#fff" stroke-width="5"/>';
+const lines='<path d="M14 40q20-12 40 0t44-4M12 62q24 10 44 0t46 4M24 84q18-8 34 0t30-4" fill="none" stroke="#dba786" stroke-width="3" stroke-linecap="round"/>';
+const art={p:'<circle cx="56" cy="56" r="53" fill="#f7cdd6"/><path d="M56 24c14 20 22 30 22 42a22 22 0 0 1-44 0c0-12 8-22 22-42z" fill="#c2426a"/><path d="M45 66a11 11 0 0 0 9 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+t:skin+lines,0:skin,
+f:skin+'<g fill="#fff" opacity=".65"><ellipse cx="42" cy="44" rx="13" ry="8"/><ellipse cx="70" cy="58" rx="16" ry="9"/><ellipse cx="46" cy="76" rx="11" ry="6"/></g>',
+S:skin+'<path d="M28 56c0-20 16-29 32-28s27 14 25 31-14 27-30 26-27-11-27-29z" fill="#fffaf0"/><path d="M39 47c4-7 10-10 17-10" fill="none" stroke="#ead9c0" stroke-width="4" stroke-linecap="round"/>',
+'S+':'<circle cx="56" cy="56" r="53" fill="#7fb0d6"/><path d="M14 24q42 26 84 0c-8 10-20 14-22 32s2 26 18 34q-38-12-76 0c16-8 20-18 18-34S22 34 14 24z" fill="#d9efff" opacity=".85"/><path d="M48 38q-5 20 0 42M63 38q5 20 0 42" fill="none" stroke="#fff" stroke-width="3"/>'};
+function phase(){const o=d-ov();
+ if(d<open())return['Before the window',d<6?'The cycle has just started. Neither signal has anything to report yet.':'No mucus yet, and the temperature is low.',
+  'Not yet. Start noticing how mucus feels each day so you catch the change.',
+  d<6?'Sensiplan generally treats the first five days as infertile for new users, unless mucus appears sooner.':'New Sensiplan users count themselves as possibly fertile from day 6, even without mucus.'];
+ if(o<-3)return['The window is open','Mucus has appeared. Sperm can survive for up to five days in fertile mucus.',
+  'Your heads-up. Sex from now on can lead to pregnancy, and the best days are coming.',
+  'Treat every day as fertile from the first moist feeling or mucus.'];
+ if(o<0)return['Most fertile days','Mucus is at its best quality, and ovulation is close.',
+  'These are the days to act on. Pregnancy mostly comes from sex before ovulation.',
+  'Highest chance of pregnancy. Use a barrier or avoid sex.'];
+ if(o===0)return['Ovulation, about now','In this example the egg is released around today. Neither signal can show the exact moment.',
+  'Still a good day, but the chance drops quickly after ovulation.',
+  'Still fertile. A drop in mucus does not close the window by itself.'];
+ if(o<3)return['Window closing','Temperature is rising, but the change isn’t confirmed yet.',
+  'The best days have probably passed. This is why temperature alone comes too late.',
+  'Keep treating these days as fertile until the third higher reading.'];
+ if(o===3)return['Window closes this evening','Third higher temperature, and more than three days since the last best-quality mucus.',
+  'Ovulation has very likely happened. Now it’s a waiting game.',
+  'Both signals agree. Under Sensiplan’s rules, the infertile phase starts this evening.'];
+ return['Window closed','Temperature stays high until around the next period.',
+  'This window has passed. If a period doesn’t come, a pregnancy test can tell you more.',
+  'Infertile until the next period, provided both signals were read correctly.']}
+function wear(){const o=d-ov();
+ if(d<open())return['Low','Within its usual low range.'];
+ if(o<0)return['Still low','No sign yet that the window is open.'];
+ if(o===0)return['Still low','Ovulation is likely around now, but temperature hasn’t moved.'];
+ if(o===1)return['First higher reading','It could be ovulation. Fever, alcohol or night sweats can look the same.'];
+ if(o===2)return['Second higher reading','The pattern is building. One more to go.'];
+ if(o===3)return['Third higher reading','The rise is confirmed: ovulation has very likely passed.'];
+ return['High','The rise has held since ovulation.']}
+const s=$('chart');let X=()=>0;
+function draw(){const w=s.clientWidth;if(!w)return;const H=270,b=236,t=62,x=n=>16+(n-1)/(L-1)*(w-32);X=x;
+ const ym=n=>b-12-lev[grade(n)]*(b-t-18),yt=n=>b-26-(temp(n)-36.35)/.45*(b-t-70);
+ const pts=(f,a,z)=>{let p='';for(let n=a;n<=z;n++){const px=x(n),py=f(n);if(n===a)p='M'+px+' '+py;else{const m=(x(n-1)+px)/2;p+=`C${m} ${f(n-1)} ${m} ${py} ${px} ${py}`}}return p};
+ const a=x(open()-.5),z=x(close()+.5),ln=(f,c)=>`<path d="${pts(f,1,L)}" fill="none" stroke="${c}" stroke-width="3" opacity=".28"/>`+(d>1?`<path d="${pts(f,1,d)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`:'');
+ let dots='';for(let n=1;n<=L;n++)dots+=`<circle cx="${x(n)}" cy="${yt(n)}" r="${n===d?7:3.5}" fill="var(--temp)" opacity="${n>d?.28:1}"/>`;
+ const ticks=[1,7,14,21,28,35].filter(n=>n<=L&&(n===L||L-n>1));if(!ticks.includes(L))ticks.push(L);
+ s.innerHTML=`<rect x="${a}" y="${t-14}" width="${z-a}" height="${b-t+14}" fill="var(--win)"/>
+ <path d="M${a} 22V${b}M${z} 42V${b}" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 5"/>
+ <text x="${a}" y="16" text-anchor="middle">Opens with mucus</text><text x="${z}" y="36" text-anchor="middle">Closes with temperature</text>
+ <path d="M${x(1)} ${b}H${x(L)}" stroke="var(--ink)" stroke-width="1.5"/><path d="M${x(1)} ${b}H${x(5)}" stroke="var(--rose)" stroke-width="7" stroke-linecap="round"/>
+ <text x="${x(1)-8}" y="${t+24}" style="fill:var(--rose)">Period</text><path d="M${x(1)+4} ${t+32}V${b-60}" stroke="var(--rose)" stroke-width="1.5" opacity=".5"/>
+ ${ln(ym,'var(--teal)')}${ln(yt,'var(--temp)')}${dots}
+ <path d="M${x(d)} ${t-14}V${b}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x(d)}" cy="${ym(d)}" r="8" fill="var(--teal)" stroke="var(--bg)" stroke-width="2"/>
+ <text x="${x(L)+8}" y="${yt(L-3)-16}" text-anchor="end">Temperature</text><text x="${x(L)+8}" y="${b-28}" text-anchor="end" style="fill:var(--teal)">Mucus</text>
+ ${ticks.map(n=>`<text x="${x(n)}" y="${b+24}" text-anchor="middle">${n}</text>`).join('')}`;
+ const r=n=>(16+(n-1)/(L-1)*(w-32))+'px';
+ $('day').style.setProperty('--track',`linear-gradient(90deg,var(--blue) ${r(open()-.5)},var(--win) ${r(open()-.5)} ${r(close()+.5)},var(--blue) ${r(close()+.5)})`)}
+function show(){d=Math.max(1,Math.min(L,d));const p=phase(),w=wear(),g=grade(d),r=$('day');
+ r.max=L;r.value=d;r.setAttribute('aria-valuetext',`Day ${d}, ${p[0]}`);
+ $('dayT').textContent='Day '+d;$('phase').textContent=p[0];$('gist').textContent=p[1];$('con').textContent=p[2];$('avo').textContent=p[3];
+ $('mT').textContent=M[g][0];$('mP').textContent=M[g][1];$('lens-art').innerHTML=art[g]+ring;
+ $('tT').textContent=w[0];$('tP').textContent=w[1];$('wT').textContent=temp(d).toFixed(2);$('wS').textContent=d-ov()>0?'°C, higher':'°C, low';
+ $('prev').disabled=d===1;$('next').disabled=d===L;
+ for(const b of $('lens').children)b.setAttribute('aria-pressed',+b.dataset.l===L);
+ draw()}
+$('lens').innerHTML=[26,28,32,35].map(n=>`<button data-l="${n}">${n} days</button>`).join('');
+$('lens').onclick=e=>{const n=+e.target.dataset.l;if(n){L=n;show()}};
+$('day').oninput=e=>{d=+e.target.value;show()};
+$('prev').onclick=()=>{d--;show()};$('next').onclick=()=>{d++;show()};
+const pick=e=>{const w=s.clientWidth;d=Math.round(1+(e.clientX-s.getBoundingClientRect().left-16)/(w-32)*(L-1));show()};
+s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);pick(e)};s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))pick(e)};
+const st=[...document.querySelectorAll('.st')];let k=0,seen=false,mode='film';const V=$('vd');
+const step=(n,f)=>{k=n;st.forEach((e,i)=>e.hidden=i!==n);$('bk').disabled=!n;$('nx').textContent=n===st.length-1?'Show me the slider':'Next';$('dots').innerHTML=st.map((_,i)=>`<i class="${i<=n?'on':''}"></i>`).join('');$('dots').setAttribute('aria-label',`Step ${n+1} of ${st.length}`);if(f&&$('ins').getBoundingClientRect().top<50)$('ins').scrollIntoView({block:'start'});if(f)st[n].querySelector('h2').focus({preventScroll:true})};
+const tool=(on,f)=>{seen=on;mode=on?'tool':'steps';V.pause();$('film').hidden=true;$('ins').hidden=on;$('tool').hidden=!on;$('tool').classList.toggle('in',!!f);if(on)show();if(f){(on?$('day'):st[0].querySelector('h2')).focus({preventScroll:true});document.querySelector('main').scrollIntoView({block:'start'})}};
+$('nx').onclick=()=>k<st.length-1?step(k+1,1):tool(true,1);$('bk').onclick=()=>step(k-1,1);$('skip').onclick=()=>tool(true,1);$('again').onclick=()=>{step(0);tool(false,1)};
+const leaveFull=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(V.webkitDisplayingFullscreen)V.webkitExitFullscreen()};
+const film=()=>{seen=false;mode='film';$('ins').hidden=$('tool').hidden=true;$('film').hidden=false;V.currentTime=0;V.play()?.catch(()=>{});V.focus({preventScroll:true});document.querySelector('main').scrollIntoView({block:'start'})};
+V.onended=()=>{leaveFull();tool(true,1)};V.onerror=()=>{$('verr').hidden=false;$('vend').disabled=true};
+$('vgo').onclick=()=>tool(true,1);$('vread').onclick=()=>{step(0);tool(false,1)};$('vagain').onclick=film;
+$('vend').onclick=()=>{const go=()=>{V.currentTime=Math.max(0,V.duration-6.4);V.play()?.catch(()=>{})};if(V.readyState)go();else{V.addEventListener('loadedmetadata',go,{once:true});V.load()}};
+const hot=window.claude?.hot,start=q=>{if(q?.L){L=q.L;d=q.d}step(q?.k||0);let go=location.hash==='#slider';try{if(sessionStorage.getItem('toSlider')){go=true;sessionStorage.removeItem('toSlider')}}catch{}if(go||q?.seen)tool(true);else if(q?.mode==='steps')tool(false);show();const ro=new ResizeObserver(draw);ro.observe(s)};
+hot?.snapshot?.(()=>({L,d,k,seen,mode}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
