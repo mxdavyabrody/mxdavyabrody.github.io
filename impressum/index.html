@@ -30,29 +30,25 @@ button{justify-self:start;font:600 17px Inter,system-ui,sans-serif;min-height:50
 <h2>Professional titles</h2>
 <p>CNM, ANP-BC and RN are professional credentials awarded in the United States. No midwifery, nursing or medical services are offered through this website.</p>
 <h2 id="contact">Contact me</h2>
-<p class="note" id="sent" role="status" hidden>Thank you. Your message has been sent.</p>
-<form action="https://formsubmit.co/davya.brody@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Message from your website">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="">
-<div class="two"><label>Your name<input name="name" autocomplete="name" required></label>
-<label>Your email<input type="email" name="email" autocomplete="email" required></label></div>
+<p>Write your message here. The button opens your email app with everything filled in, and you press send there.</p>
+<form>
+<div><label>Your name<input name="name" autocomplete="name" required></label></div>
 <label>Your message<textarea name="message" required></textarea></label>
-<button type="submit">Send message</button>
-<p class="fine">Your message is delivered to my email by an outside service, FormSubmit. Please don’t include health information. <a href="../privacy/index.html">Privacy notice</a></p>
+<button type="submit">Open in my email app</button>
+<p class="fine">Please don’t include health information. <a href="../privacy/index.html">Privacy notice</a></p>
 </form>
-<p class="note" id="off" role="status" hidden>The form starts working once the website is online. For now, please email davya.brody@gmail.com.</p>
+<p class="note" id="off" role="status" hidden>If your email app didn’t open, please write to <a href="mailto:davya.brody@gmail.com">davya.brody@gmail.com</a>. Your message is still here to copy.</p>
 </main>
 <script>
-(() => {
-  const f = document.querySelector('form'), web = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname);
-  // After sending, FormSubmit brings the visitor back here and the thank-you line shows.
-  f._next.value = location.href.split('#')[0] + '#sent';
-  const show = () => { if (location.hash === '#sent') { document.getElementById('sent').hidden = false; f.hidden = true; document.getElementById('contact').scrollIntoView(); } };
-  show(); addEventListener('hashchange', show);
-  // The form cannot send from a private preview or from a file on the computer.
-  f.addEventListener('submit', (e) => { if (!web) { e.preventDefault(); document.getElementById('off').hidden = false; } });
-})();
+// The form writes an email in the visitor's own email app. Nothing passes through an outside form service.
+document.querySelector('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target, name = f.elements.name.value.trim(), text = f.elements.message.value.trim();
+  const a = document.createElement('a');
+  a.href = 'mailto:davya.brody@gmail.com?subject=' + encodeURIComponent('Message from your website: ' + name) + '&body=' + encodeURIComponent(text + String.fromCharCode(13, 10, 13, 10) + name);
+  a.click();
+  setTimeout(() => { document.getElementById('off').hidden = false; }, 1500);
+});
 </script>
 </body>
 </html>
