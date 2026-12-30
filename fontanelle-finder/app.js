@@ -402,7 +402,7 @@ $('bBack').onclick=closeMove;
 const TABS=['Pos','Mov','About'];function tab(k){for(const t of TABS){$('t'+t).setAttribute('aria-selected',t==k);$('t'+t).tabIndex=t==k?0:-1;$('p'+t).hidden=t!=k}if(k=='Pos')closeMove()}
 for(const t of TABS){$('t'+t).onclick=()=>tab(t);$('t'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=TABS[(TABS.indexOf(t)+d+3)%3];tab(n);$('t'+n).focus()}}}
 
-const small=matchMedia('(max-width:560px)'),putKey=()=>small.matches?$('pPos').insertBefore($('key'),$('pPos').children[1]):$('stage').append($('key'));small.addEventListener('change',putKey);putKey();
+const small=matchMedia('(max-width:899px),(max-height:480px)'),putKey=()=>small.matches?$('pPos').insertBefore($('key'),$('pPos').children[1]):$('stage').append($('key'));small.addEventListener('change',putKey);putKey();
 
 /* ---------- go ---------- */
 size();setView('below',0);O.t.copy(O.tB);readout();$('wait').hidden=true;requestAnimationFrame(frame);setTimeout(()=>$('hint').style.opacity=0,9000);
