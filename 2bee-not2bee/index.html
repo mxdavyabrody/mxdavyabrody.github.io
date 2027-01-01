@@ -181,8 +181,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:58px;heigh
 .plot{border:3px solid var(--ink);padding:8px;margin-top:12px}.plot svg{display:block;width:100%}
 </style>
 <main id="chart" hidden><div class="in">
-<h1 tabindex="-1">Mucus catches the fertile days other methods miss</h1>
-<p class="ld">Drag the bee to move ovulation. The red cells with a “!” are fertile days that a method wrongly calls safe.</p>
+<h1 tabindex="-1">See why mucus matters</h1>
+<p class="ld">Drag the bee to move ovulation. The red cells with a “!” are fertile days that a method marks as infertile in this example.</p>
 <div class="ctl"><label for="ov">Ovulation on day <output id="ovo"></output></label>
 <input type="range" id="ov" min="10" max="24" value="11">
 <div class="row"><button data-ov="10">Early</button><button data-ov="14">Typical</button><button data-ov="20">Late</button><button id="fev">Fever</button></div></div>
@@ -729,7 +729,7 @@ function pin(o, D) {
 }
 
 // ---------- Chart: compare the methods ----------
-let O = 11, fever = true;
+let O = 11, fever = false;
 const NOISE = [.02, -.03, .04, -.01, .03, -.04, .01, .03, -.02, .02, -.03, .01, .04, -.02, 0, .03, -.01, .02, -.03, .02, .01, -.02, .03, -.01, .02, -.03, .01, .03, -.02, .02, -.01, .03, -.02, .01, .02, -.01, .03, -.02];
 function model(O, fev) {
   const L = O + 14, days = [], mS = Math.max(5, O - 5), D0 = Math.max(7, O - 4);
