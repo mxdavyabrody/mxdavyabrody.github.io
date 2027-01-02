@@ -184,7 +184,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:58px;heigh
 <h1 tabindex="-1">See why mucus matters</h1>
 <p class="ld">Drag the bee to move ovulation. The red cells with a “!” are fertile days that a method marks as infertile in this example.</p>
 <div class="ctl"><label for="ov">Ovulation on day <output id="ovo"></output></label>
-<input type="range" id="ov" min="10" max="24" value="11">
+<input type="range" id="ov" min="10" max="24" value="10">
 <div class="row"><button data-ov="10">Early</button><button data-ov="14">Typical</button><button data-ov="20">Late</button><button id="fev">Fever</button></div></div>
 <div class="mis" id="mis"></div>
 <div class="plot"><svg id="cmp" role="img" aria-label="Temperature, mucus and the days each method marks fertile"></svg></div>
@@ -588,7 +588,7 @@ function pin(o, D) {
 }
 
 // ---------- Chart: compare the methods ----------
-let O = 11, fever = false;
+let O = 10, fever = false;
 const NOISE = [.02, -.03, .04, -.01, .03, -.04, .01, .03, -.02, .02, -.03, .01, .04, -.02, 0, .03, -.01, .02, -.03, .02, .01, -.02, .03, -.01, .02, -.03, .01, .03, -.02, .02, -.01, .03, -.02, .01, .02, -.01, .03, -.02];
 function model(O, fev) {
   const L = O + 14, days = [], mS = Math.max(5, O - 5), D0 = Math.max(7, O - 4);
